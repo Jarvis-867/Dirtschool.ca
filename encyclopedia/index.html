@@ -12,9 +12,17 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/site.css">
-</head>
+<style>
+.grade-practice,.starter-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:14px 0 30px;padding:0}
+.grade-practice li{list-style:none;counter-increment:lesson}
+.grade-practice a{display:block;position:relative;background:#fff;color:#171717;border-left:4px solid #f48800;padding:14px 10px 14px 46px;text-align:left;font-weight:bold;height:100%;text-decoration:none}
+.grade-practice a:before{content:counter(lesson,decimal-leading-zero);position:absolute;left:11px;color:#884100}
+.grade-practice span{display:block;font-size:15px;font-weight:400;line-height:1.4;margin-top:4px}
+.grade-practice a:hover,.grade-practice a:focus-visible{outline:2px solid #161616}
+.starter-links .btn{margin:0;text-align:center}
+</style></head>
 <body>
-<header class="ds-top"><div class="in"><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><nav aria-label="Main"><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets.html">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a class="go" href="/#products">Study guides</a></nav><details class="ds-menu"><summary>Menu</summary><div><a href="/#products">Study guides</a><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets.html">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a href="/blog/free-templates.html">Free templates</a><a href="/glossary/">Glossary</a></div></details></div></header>
+<header class="ds-top"><div class="in"><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><nav aria-label="Main"><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a class="go" href="/#products">Study guides</a></nav><details class="ds-menu"><summary>Menu</summary><div><a href="/#products">Study guides</a><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a href="/blog/free-templates">Free templates</a><a href="/glossary/">Glossary</a></div></details></div></header>
 <main class="page wide"><div class="encyclopedia-hero">
         <h1>Heavy Equipment Encyclopedia</h1>
         <p>Free, comprehensive resource for equipment operators. Find everything from bulldozer specs to career paths, safety compliance, and certification guides.</p>
@@ -25,10 +33,14 @@
             <h3>Equipment Guide</h3>
             <p>Specs, operation, maintenance, and production rates for every major equipment type.</p>
             <ul>
-                <li><a href="/encyclopedia/equipment/dozers.html">Dozers & Graders</a></li>
-                <li><a href="/encyclopedia/equipment/excavators.html">Excavators</a></li>
-                <li><a href="/encyclopedia/equipment/loaders.html">Loaders & Backhoes</a></li>
-                <li><a href="/encyclopedia/equipment/compactors.html">Compactors & Pipelayers</a></li>
+                <li><a href="/encyclopedia/equipment/dozers">Dozers</a></li>
+                <li><a href="/encyclopedia/equipment/graders">Motor graders</a></li>
+                <li><a href="/encyclopedia/equipment/excavators">Excavators</a></li>
+                <li><a href="/encyclopedia/equipment/loaders">Loaders</a></li>
+                <li><a href="/encyclopedia/equipment/backhoes">Backhoes</a></li>
+                <li><a href="/encyclopedia/equipment/skid-steers">Skid steers</a></li>
+                <li><a href="/encyclopedia/equipment/compactors">Compactors</a></li>
+                <li><a href="/encyclopedia/equipment/pipelayers">Pipelayers</a></li>
             </ul>
         </div>
 
@@ -36,11 +48,11 @@
             <h3>Operations & Processes</h3>
             <p>Step-by-step guides for cut/fill, trenching, grading, compaction, and slope work.</p>
             <ul>
-                <li><a href="/encyclopedia/operations/cut-fill.html">Cut & Fill</a></li>
-                <li><a href="/encyclopedia/operations/trenching.html">Trenching</a></li>
-                <li><a href="/encyclopedia/operations/grading.html">Grading</a></li>
-                <li><a href="/encyclopedia/operations/compaction.html">Compaction</a></li>
-                <li><a href="/encyclopedia/operations/slopes.html">Slope Stability</a></li>
+                <li><a href="/encyclopedia/operations/cut-fill">Cut & Fill</a></li>
+                <li><a href="/encyclopedia/operations/trenching">Trenching</a></li>
+                <li><a href="/encyclopedia/operations/grading">Grading</a></li>
+                <li><a href="/encyclopedia/operations/compaction">Compaction</a></li>
+                <li><a href="/encyclopedia/operations/slopes">Slope Stability</a></li>
             </ul>
         </div>
 
@@ -48,10 +60,10 @@
             <h3>Math & Calculations</h3>
             <p>Volume, production, slope, material density. Formulas with real-world examples.</p>
             <ul>
-                <li><a href="/encyclopedia/math/volume.html">Volume Calculation</a></li>
-                <li><a href="/encyclopedia/math/production.html">Production Rates</a></li>
-                <li><a href="/encyclopedia/operations/slopes.html">Slope Angles</a></li>
-                <li><a href="/encyclopedia/math/density.html">Material Density</a></li>
+                <li><a href="/encyclopedia/math/volume">Volume Calculation</a></li>
+                <li><a href="/encyclopedia/math/production">Production Rates</a></li>
+                <li><a href="/blog/slope-grade-percentage-formula-explained">Slope and grade math</a></li>
+                <li><a href="/encyclopedia/math/density">Material Density</a></li>
             </ul>
         </div>
 
@@ -59,11 +71,12 @@
             <h3>Safety & Compliance</h3>
             <p>Pre-trip, FHIA/JSA, utilities, Dig-Safe, WorkSafe requirements, incident response.</p>
             <ul>
-                <li><a href="/encyclopedia/safety/pretrip.html">Pre-Trip Inspection</a></li>
-                <li><a href="/encyclopedia/safety/jsa.html">FHIA & JSA</a></li>
-                <li><a href="/encyclopedia/safety/hazards.html">Hazard Identification</a></li>
-                <li><a href="/encyclopedia/safety/utilities.html">Utilities & Dig-Safe</a></li>
-                <li><a href="/encyclopedia/safety/worksafe.html">WorkSafe Requirements</a></li>
+                <li><a href="/encyclopedia/safety/pretrip">Pre-Trip Inspection</a></li>
+                <li><a href="/encyclopedia/safety/jsa">FHIA & JSA</a></li>
+                <li><a href="/encyclopedia/safety/hazards">Hazard Identification</a></li>
+                <li><a href="/encyclopedia/safety/emergency">Emergency response</a></li>
+                <li><a href="/encyclopedia/safety/utilities">Utilities & Dig-Safe</a></li>
+                <li><a href="/encyclopedia/safety/worksafe">WorkSafe Requirements</a></li>
             </ul>
         </div>
 
@@ -71,11 +84,11 @@
             <h3>Certifications & Careers</h3>
             <p>Red Seal, IUOE, NCCER, Class 1/3. Career paths, salary, apprenticeship timelines.</p>
             <ul>
-                <li><a href="/encyclopedia/certifications/red-seal.html">Red Seal HEO</a></li>
-                <li><a href="/encyclopedia/certifications/iuoe.html">IUOE Apprenticeship</a></li>
-                <li><a href="/encyclopedia/certifications/nccer.html">NCCER Certification</a></li>
-                <li><a href="/encyclopedia/certifications/class-1-3.html">Class 1/3 License</a></li>
-                <li><a href="/encyclopedia/certifications/careers.html">Career Paths</a></li>
+                <li><a href="/encyclopedia/certifications/red-seal">Red Seal HEO</a></li>
+                <li><a href="/encyclopedia/certifications/iuoe">IUOE Apprenticeship</a></li>
+                <li><a href="/encyclopedia/certifications/nccer">NCCER Certification</a></li>
+                <li><a href="/encyclopedia/certifications/class-1-3">Class 1/3 License</a></li>
+                <li><a href="/encyclopedia/certifications/careers">Career Paths</a></li>
             </ul>
         </div>
 
@@ -83,27 +96,35 @@
             <h3>Regional Guides</h3>
             <p>Jobs, salaries, certifications, top contractors by province (Alberta, BC, Ontario, etc.)</p>
             <ul>
-                <li><a href="/encyclopedia/regional/alberta.html">Alberta</a></li>
-                <li><a href="/encyclopedia/regional/bc.html">BC</a></li>
-                <li><a href="/encyclopedia/regional/ontario.html">Ontario</a></li>
-                <li><a href="/encyclopedia/regional/other.html">Other Provinces</a></li>
+                <li><a href="/encyclopedia/regional/alberta">Alberta</a></li>
+                <li><a href="/encyclopedia/regional/bc">BC</a></li>
+                <li><a href="/encyclopedia/regional/ontario">Ontario</a></li>
+                <li><a href="/encyclopedia/regional/saskatchewan">Saskatchewan</a></li>
+                <li><a href="/encyclopedia/regional/other">Other Provinces</a></li>
             </ul>
         </div>
     </div>
 
     <div class="panel start-reading">
-        <h2>Start Reading</h2>
-        <p>Popular starting points for new operators:</p>
-        <br>
-        <a class="btn" href="/encyclopedia/equipment/dozers.html">Equipment 101</a>
-        <a class="btn" href="/encyclopedia/operations/cut-fill.html">Common Operations</a>
-        <a class="btn" href="/encyclopedia/certifications/red-seal.html">Certification Guide</a>
-        <a class="btn" href="/encyclopedia/safety/pretrip.html">Safety First</a>
+        <h2>Practise grading</h2>
+        <p>Start with the numbers on a plan, then check the grade in the field.</p>
+        <ol class="grade-practice">
+          <li><a href="/cut-or-fill">Compare elevations<span>Cut, fill or on grade?</span></a></li>
+          <li><a href="/grade-stakes">Read a grade stake<span>Set the line and check offsets.</span></a></li>
+          <li><a href="/laser-level">Use a laser level<span>Find the beam and read the rod.</span></a></li>
+        </ol>
+        <h2>Start reading</h2>
+        <div class="starter-links">
+        <a class="btn" href="/encyclopedia/equipment/dozers">Equipment 101</a>
+        <a class="btn" href="/encyclopedia/operations/cut-fill">Common Operations</a>
+        <a class="btn" href="/encyclopedia/certifications/red-seal">Certification Guide</a>
+        <a class="btn" href="/encyclopedia/safety/pretrip">Safety First</a>
+        </div>
     </div></main>
 
 <footer class="ds-foot"><div class="in"><div><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><p>Built by operators, for operators.</p><p>© 2026 Dirt School</p></div>
 <div><h2>Practice</h2><ul><li><a href="/practice-tests/iuoe-practice-test">IUOE</a></li><li><a href="/practice-tests/red-seal-practice-test">Red Seal</a></li><li><a href="/practice-tests/nccer-practice-test">NCCER</a></li><li><a href="/practice-tests/airbrake-practice-test">Air brakes</a></li></ul></div>
-<div><h2>Free stuff</h2><ul><li><a href="/blog/free-cheat-sheets.html">Cheat sheets</a></li><li><a href="/blog/free-templates.html">Templates</a></li><li><a href="/free-cram-sheet.pdf">IUOE cram sheet</a></li><li><a href="/free-pretrip-checklist.html">Pre-trip checklist</a></li><li><a href="https://dirtcalculator.ca">Calculators</a></li></ul></div>
+<div><h2>Free stuff</h2><ul><li><a href="/blog/free-cheat-sheets">Cheat sheets</a></li><li><a href="/blog/free-templates">Templates</a></li><li><a href="/free-cram-sheet.pdf">IUOE cram sheet</a></li><li><a href="/free-pretrip-checklist">Pre-trip checklist</a></li><li><a href="https://dirtcalculator.ca">Calculators</a></li></ul></div>
 <div><h2>Read</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/encyclopedia/">Encyclopedia</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
 <div><h2>More</h2><ul><li><a href="/#products">Study guides</a></li><li><a href="https://dirtschool.gumroad.com">Gumroad store</a></li><li><a href="https://www.youtube.com/@Dirt_School">YouTube</a></li></ul></div></div></footer>
 </body>
