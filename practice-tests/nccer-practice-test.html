@@ -40,22 +40,22 @@
 <script>
 const TEST_CONFIG = {
   title: "NCCER Heavy Equipment — Free Practice",
-  description: "USA NCCER curriculum. OSHA safety, all machine types.",
+  description: "US equipment practice with federal OSHA examples.",
   guideName: "NCCER Heavy Equipment",
   guideUrl: "https://dirtschool.gumroad.com/l/nccer-heo-guide",
   timeLimitMin: 35,
   passMark: 70,
   shuffle: false,
-  instructions: "25 multiple choice. Pass mark 70%.",
+  instructions: "Use your missed answers to plan what to study. This is a practice target, not an official exam score.",
   questions: [
-    { category: "OSHA Safety", q: "OSHA requires fall protection for work at heights of:", options: ["4 feet (general industry)", "6 feet (construction)", "Both A and B", "10 feet only"], answer: 2, explanation: "4 ft general industry, 6 ft construction. Both apply depending on the standard." },
+    { category: "OSHA Safety", q: "Under OSHA 1926.501(b)(1), when does the unprotected edge rule apply on a construction walking surface above a lower level?", options: ["6 ft or more", "Only above 10 ft", "Only above 12 ft", "Only above 20 ft"], answer: 0, explanation: "Six feet counts. Other tasks can have their own rules. <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.501\" target=\"_blank\" rel=\"noopener\">OSHA 1926.501</a>" },
     { category: "OSHA Safety", q: "PPE for heavy equipment operators on a typical site includes:", options: ["Hard hat only", "Hard hat, hi-vis vest, safety boots, eye protection", "Boots only", "Whatever the operator prefers"], answer: 1, explanation: "Standard PPE: hard hat, hi-vis (Class 2 minimum), steel-toe boots, eye protection, hearing as needed." },
-    { category: "OSHA Safety", q: "Trenches deeper than how many feet require a protective system (sloping, shoring, or shielding)?", options: ["3 ft", "4 ft", "5 ft", "6 ft"], answer: 2, explanation: "OSHA: 5 ft+ requires a protective system unless cut entirely in stable rock." },
-    { category: "OSHA Safety", q: "Soil Type C in OSHA classification is:", options: ["Most stable", "Cohesive, stable", "Granular, least stable, requires 1.5:1 slope", "Rock only"], answer: 2, explanation: "Type C = least stable. 1.5:1 slope (1.5 horizontal to 1 vertical)." },
+    { category: "OSHA Safety", q: "A worker is entering a trench in soil exactly 5 ft deep. Does federal OSHA require cave-in protection?", options: ["Yes, at 5 ft in soil", "Only deeper than 5 ft", "Only in wet soil", "Only if the worker stays an hour"], answer: 0, explanation: "Exceptions cover entirely stable rock, or less than 5 ft where a competent person finds no indication of a potential cave-in. <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926.652\" target=\"_blank\" rel=\"noopener\">OSHA 1926.652</a>" },
+    { category: "OSHA Safety", q: "Which soil class has the lowest stability under OSHA Subpart P?", options: ["Type C", "Type A", "Type B", "Stable rock"], answer: 0, explanation: "Sand is a Type C example. A competent person must classify the deposit. <a href=\"https://www.osha.gov/laws-regs/regulations/standardnumber/1926/1926SubpartPAppA\" target=\"_blank\" rel=\"noopener\">OSHA 1926 SubpartPAppA</a>" },
     { category: "OSHA Safety", q: "Lockout/tagout is required when:", options: ["Any maintenance", "Servicing equipment where unexpected start could cause injury", "End of shift only", "Refueling"], answer: 1, explanation: "29 CFR 1910.147 — LOTO whenever unexpected energization could injure." },
 
     { category: "Excavator", q: "The first mechanical operation when starting an excavator is:", options: ["Move the boom", "Idle and check gauges/warning lights for proper readings", "Swing the house", "Travel test"], answer: 1, explanation: "Always idle, monitor gauges, warm up before operating." },
-    { category: "Excavator", q: "Maximum slope for an excavator's safe operation is generally:", options: ["20°", "30° (machine-dependent — check manual)", "45°", "60°"], answer: 1, explanation: "Around 30° is general safe limit. Always check manufacturer specs." },
+    { category: "Excavator", q: "What tells you whether this excavator can work on a particular slope?", options: ["Its operating manual, configuration, ground conditions and site assessment", "A 30° rule for all excavators", "The angle another machine climbed", "The width of the tracks alone"], answer: 0, explanation: "A climb rating doesn’t tell you what you can safely dig across. Stop if conditions or limits are unclear." },
     { category: "Excavator", q: "When trenching, the spoil pile should be:", options: ["Right at the edge", "At least 2 feet from the edge", "On both sides equally", "Wherever convenient"], answer: 1, explanation: "OSHA: spoil pile ≥ 2 ft from the trench edge to prevent collapse and falls." },
 
     { category: "Dozer", q: "A dozer's primary function is:", options: ["Lifting", "Pushing material", "Digging trenches", "Hauling material long distances"], answer: 1, explanation: "Dozers push. Short-distance moves only." },
@@ -63,7 +63,7 @@ const TEST_CONFIG = {
     { category: "Dozer", q: "A PAT blade (Power Angle Tilt) allows:", options: ["Power only", "Hydraulic angle and tilt from cab", "Manual adjustment only", "No adjustment"], answer: 1, explanation: "PAT = Power Angle Tilt — full hydraulic control from cab." },
 
     { category: "Loader", q: "A wheel loader's bucket should be carried during travel:", options: ["High for visibility", "Low to the ground for stability", "Mid-height", "It doesn't matter"], answer: 1, explanation: "Low bucket = lower center of gravity = stability." },
-    { category: "Loader", q: "When loading a truck with a wheel loader, the safest approach is:", options: ["From the front", "From the rear", "From the side at 45° (V-pattern or pass-through)", "From above"], answer: 2, explanation: "V-pattern (45° approach) is most efficient. Never load over operator cab." },
+    { category: "Loader", q: "Before loading a truck with a wheel loader, what do both operators need to agree on?", options: ["Truck position, signals and the exclusion area", "One approach angle for every job", "A target speed only", "Who can stand beside the bucket"], answer: 0, explanation: "Set up for visibility, clearance and the site traffic plan." },
 
     { category: "Grader", q: "A motor grader's primary function is:", options: ["Digging trenches", "Fine grading and finishing surfaces", "Heavy excavation", "Pushing trees"], answer: 1, explanation: "Graders fine-grade. Not for heavy moving." },
     { category: "Grader", q: "Moldboard angle for general grading is approximately:", options: ["10°", "30-45°", "75°", "90°"], answer: 1, explanation: "30-45° is the typical setting for spreading and grading." },
@@ -72,7 +72,7 @@ const TEST_CONFIG = {
     { category: "Math & Calc", q: "A truck holds 14 cubic yards. To move 168 cubic yards, how many trips?", options: ["10", "12", "14", "16"], answer: 1, explanation: "168 ÷ 14 = 12 trips." },
     { category: "Math & Calc", q: "Slope of 2:1 means:", options: ["2 ft horizontal per 1 ft vertical", "1 ft horizontal per 2 ft vertical", "2-degree angle", "Doesn't matter"], answer: 0, explanation: "Slope ratio is run:rise. 2:1 = 2 horizontal for every 1 vertical. Gentler slope." },
 
-    { category: "Communication", q: "Hand signal — both arms held horizontal means:", options: ["Stop", "Lower load", "Boom down or extend", "Emergency"], answer: 0, explanation: "Crane signals vary, but arms-out horizontal often = stop or hold position. Always confirm with crew." },
+    { category: "Communication", q: "You lose sight of the signal person during a move. What now?", options: ["Stop safely and re-establish communication", "Finish the move", "Follow the last signal indefinitely", "Speed up"], answer: 0, explanation: "Get the agreed signals and communication back before moving." },
     { category: "Communication", q: "Two-way radio communication should:", options: ["Use slang", "Use clear, short, identifying language", "Be casual", "Avoid identifiers"], answer: 1, explanation: "Identify, message, end. 'Truck 4 to loader, ready for load.'" },
 
     { category: "Environment", q: "What's a SWPPP?", options: ["Storm Water Pollution Prevention Plan", "Site Worker PPE Program", "Surface Water Plant Permit", "Slope Watch Plan"], answer: 0, explanation: "EPA-required Storm Water Pollution Prevention Plan for construction sites." },
@@ -84,7 +84,7 @@ const TEST_CONFIG = {
   ]
 };
 </script>
-<script src="practice-test.js"></script>
+<script src="practice-test.js?v=balanced1"></script>
 </main>
 <footer class="ds-foot"><div class="in"><div><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><p>Built by operators, for operators.</p><p>© 2026 Dirt School</p></div>
 <div><h2>Practice</h2><ul><li><a href="/practice-tests/iuoe-practice-test">IUOE</a></li><li><a href="/practice-tests/red-seal-practice-test">Red Seal</a></li><li><a href="/practice-tests/nccer-practice-test">NCCER</a></li><li><a href="/practice-tests/airbrake-practice-test">Air brakes</a></li></ul></div>

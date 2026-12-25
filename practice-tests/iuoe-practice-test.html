@@ -40,13 +40,13 @@
 <script>
 const TEST_CONFIG = {
   title: "IUOE Aptitude Test — Free Practice",
-  description: "BC/Yukon Local 115 style. Math, mechanical, reading, spatial.",
+  description: "Shared aptitude practice for Local 115 and 955 applicants. Check your own test invitation for rules.",
   guideName: "IUOE Aptitude Test",
   guideUrl: "https://dirtschool.gumroad.com/l/iuoe-study-guide",
   timeLimitMin: 60,
   passMark: 70,
   shuffle: false,
-  instructions: "You have 60 minutes. 4 sections: math, mechanical reasoning, reading, spatial. No calculator on the real test — try to do it in your head or on scrap paper.",
+  instructions: "Use your missed answers to plan what to study. This is a practice target, not an official exam score.",
   questions: [
     // ---------- MATH (12) ----------
     { category: "Math", q: "A haul truck holds 30 tonnes. The pit has 540 tonnes to move. How many full loads?", options: ["16", "17", "18", "19"], answer: 2, explanation: "540 ÷ 30 = 18 full loads exactly." },
@@ -71,7 +71,7 @@ const TEST_CONFIG = {
     { category: "Mechanical Reasoning", q: "Three gears in a row. Gear 1 turns clockwise. Gear 3 turns:", options: ["Clockwise", "Counter-clockwise", "Stops", "Depends on size"], answer: 0, explanation: "Each meshed gear reverses direction. 1 CW → 2 CCW → 3 CW." },
     { category: "Mechanical Reasoning", q: "Why does a hydraulic excavator move so much earth with a small engine?", options: ["Hydraulic fluid is heavy", "Pressure × area = force, multiplying engine power", "Diesel engines are stronger", "Tracks add power"], answer: 1, explanation: "Hydraulics multiply force through pressure and piston area." },
     { category: "Mechanical Reasoning", q: "A wheel and axle is what type of simple machine?", options: ["A type of pulley", "A modified lever", "A wedge", "An inclined plane"], answer: 1, explanation: "A wheel and axle is a rotating lever — the axle is the fulcrum." },
-    { category: "Mechanical Reasoning", q: "What happens to engine torque when you shift to a higher gear?", options: ["Torque increases, speed decreases", "Torque decreases, speed increases", "Both increase", "Both decrease"], answer: 1, explanation: "Higher gear = more speed, less torque. Lower gear = more torque, less speed." },
+    { category: "Mechanical Reasoning", q: "With the same engine torque and rpm, what does shifting to a higher gear do to wheel torque and theoretical travel speed?", options: ["Less wheel torque, more speed", "More torque, less speed", "Both increase", "Both decrease"], answer: 0, explanation: "Less gear reduction means less torque multiplication and more wheel speed." },
     { category: "Mechanical Reasoning", q: "A spring-loaded valve opens at a certain pressure. If you increase the spring's stiffness, the valve opens at:", options: ["Lower pressure", "Higher pressure", "Same pressure", "Won't open"], answer: 1, explanation: "Stiffer spring needs more pressure to compress and open the valve." },
 
     // ---------- READING (8) ----------
@@ -81,7 +81,7 @@ const TEST_CONFIG = {
     { category: "Reading Comprehension", q: "'No worker shall operate equipment for more than 13 hours of work in a 24-hour period, including travel time to/from the work site.' Travel is 1.5 hours each way. Maximum work hours allowed?", options: ["13 hours", "11.5 hours", "10 hours", "13 + travel"], answer: 2, explanation: "13 total includes travel. 13 − 3 = 10 hours of work." },
     { category: "Reading Comprehension", q: "A sign reads: 'AUTHORIZED PERSONNEL ONLY beyond this point. Hard hats, hi-vis, and steel-toed boots required at all times.' A delivery driver in runners has paperwork. Can they enter?", options: ["Yes — they have paperwork", "No — missing PPE", "Yes — if escorted", "Only during business hours"], answer: 1, explanation: "Sign requires PPE 'at all times' regardless of authorization." },
     { category: "Reading Comprehension", q: "'In the event of equipment malfunction, the operator shall immediately cease operation, secure the machine, and notify maintenance. Continued operation is grounds for dismissal.' What's NOT permitted?", options: ["Stopping the machine", "Calling maintenance", "Operating after a malfunction", "Securing the bucket"], answer: 2, explanation: "'Continued operation is grounds for dismissal.'" },
-    { category: "Reading Comprehension", q: "'Spotters are required when reversing within 3 metres of any worker, structure, or excavation edge.' A loader is backing 4 metres from a trench. Spotter required?", options: ["Yes — always", "No — outside the 3 m range", "Only if a worker is nearby", "Only if foreman is on site"], answer: 1, explanation: "4 m is outside the 3 m trigger distance." },
+    { category: "Reading Comprehension", q: "The site plan says “No reversing until the spotter confirms the way is clear.” You can see the route but have no signal. What does the plan require?", options: ["Wait for confirmation", "Reverse slowly", "Honk and reverse", "Use the camera instead"], answer: 0, explanation: "The plan requires confirmation before reversing." },
     { category: "Reading Comprehension", q: "'Hot work permits are required for any cutting, welding, or grinding within 10 m of flammable materials.' Welder is grinding 15 m from a fuel tank. Permit needed?", options: ["Yes", "No", "Only if welding", "Only after sundown"], answer: 1, explanation: "15 m is outside the 10 m radius. No permit triggered by this rule." },
 
     // ---------- SPATIAL (10) ----------
@@ -90,15 +90,15 @@ const TEST_CONFIG = {
     { category: "Spatial Reasoning", q: "A pile of dirt is 5 m long, 3 m wide, 2 m tall (rectangular). What's its volume?", options: ["10 m³", "20 m³", "30 m³", "40 m³"], answer: 2, explanation: "5 × 3 × 2 = 30 m³." },
     { category: "Spatial Reasoning", q: "Two stakes mark a slope. The blue stake reads CUT 1.2 and the red stake reads FILL 0.8. The red stake area needs:", options: ["Material removed", "Material added", "No change", "Recompacted"], answer: 1, explanation: "FILL = bring material in to raise grade." },
     { category: "Spatial Reasoning", q: "Looking at a flat plan view of a job site, north is up. A truck enters from the bottom-right corner. It is heading:", options: ["Northwest", "Northeast", "Southeast", "Southwest"], answer: 0, explanation: "Bottom-right = southeast corner, heading inward = northwest." },
-    { category: "Spatial Reasoning", q: "A ramp is 12 m long with a 1 m rise. What's the slope ratio (run:rise)?", options: ["6:1", "10:1", "12:1", "15:1"], answer: 2, explanation: "Run:Rise = 12:1." },
+    { category: "Spatial Reasoning", q: "A ramp has 12 m of horizontal run with a 1 m rise. What's the slope ratio (run:rise)?", options: ["6:1", "10:1", "12:1", "15:1"], answer: 2, explanation: "Run:Rise = 12:1." },
     { category: "Spatial Reasoning", q: "An object is rotated 180°. A shape that originally pointed up-right now points:", options: ["Up-left", "Down-left", "Down-right", "Same direction"], answer: 1, explanation: "180° flips both axes. Up-right → down-left." },
-    { category: "Spatial Reasoning", q: "A trench is benched at 1:1 slope on both sides, 3 m deep, 2 m wide at the bottom. Width at the top?", options: ["5 m", "6 m", "7 m", "8 m"], answer: 3, explanation: "Each side adds 3 m (1:1 means horizontal = vertical). 2 + 3 + 3 = 8 m." },
+    { category: "Spatial Reasoning", q: "For a geometry exercise, a trench slopes at 1H:1V on both sides, 3 m deep, 2 m wide at the bottom. Width at the top?", options: ["5 m", "6 m", "7 m", "8 m"], answer: 3, explanation: "Each side adds 3 m (1:1 means horizontal = vertical). 2 + 3 + 3 = 8 m." },
     { category: "Spatial Reasoning", q: "You're walking around a square building clockwise. After 3 corners, you're walking:", options: ["The same direction you started", "90° right of start", "180° opposite", "90° left of start"], answer: 3, explanation: "3 right turns = 270° clockwise = same as 90° counter-clockwise = 90° left of start direction." },
     { category: "Spatial Reasoning", q: "An excavator's cab is at the rear, boom forward. Operator swings 180°. Boom now points:", options: ["Same direction", "Toward the rear", "Sideways left", "Sideways right"], answer: 1, explanation: "180° swing = boom now points opposite direction = toward where the rear was." }
   ]
 };
 </script>
-<script src="practice-test.js"></script>
+<script src="practice-test.js?v=balanced1"></script>
 </main>
 <footer class="ds-foot"><div class="in"><div><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><p>Built by operators, for operators.</p><p>© 2026 Dirt School</p></div>
 <div><h2>Practice</h2><ul><li><a href="/practice-tests/iuoe-practice-test">IUOE</a></li><li><a href="/practice-tests/red-seal-practice-test">Red Seal</a></li><li><a href="/practice-tests/nccer-practice-test">NCCER</a></li><li><a href="/practice-tests/airbrake-practice-test">Air brakes</a></li></ul></div>

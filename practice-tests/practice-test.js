@@ -55,7 +55,7 @@
           <div class="value">${config.timeLimitMin ? config.timeLimitMin + ' min' : 'None'}</div>
         </div>
         <div class="info-card">
-          <div class="label">Pass Mark</div>
+          <div class="label">Practice target</div>
           <div class="value">${config.passMark || 70}%</div>
         </div>
       </div>
@@ -73,6 +73,13 @@
   // -------- Test screen --------
   function startTest() {
     state.startTime = Date.now();
+    // Assign balanced slots once per attempt. Keep the question order for review.
+    const slots = shuffleArray(Array.from({length: config.questions.length}, (_, i) => i % 4));
+    config.questions = config.questions.map((item, i) => {
+      const order = shuffleArray(item.options.map((_, j) => j).filter(j => j !== item.answer));
+      order.splice(slots[i], 0, item.answer);
+      return {...item, options: order.map(j => item.options[j]), answer: slots[i]};
+    });
     if (config.shuffle) {
       config.questions = shuffleArray(config.questions);
     }
@@ -171,8 +178,8 @@
       if (state.answers[i] === q.answer) correct++;
     });
     const total = config.questions.length;
-    const pct = Math.round((correct / total) * 100);
-    const passed = pct >= (config.passMark || 70);
+    const pct = Math.round(correct * 100 / total);
+    const passed = correct * 100 >= total * (config.passMark || 70);
     const optionLetters = ['A', 'B', 'C', 'D', 'E'];
 
     const elapsed = Math.floor((Date.now() - state.startTime) / 1000);
@@ -189,10 +196,10 @@
           ${correct} of ${total} correct • Time: ${elapsedStr}
         </div>
         <div class="pass-fail-msg">
-          <strong>${passed ? '✓ PASS' : '✗ NOT YET'}</strong> — 
+          <strong>${passed ? '✓ TARGET MET' : '✗ NOT YET'}</strong> —
           ${passed
-            ? `You scored above the ${config.passMark || 70}% pass mark. Good work. Now run the full guide and write the real test.`
-            : `You're below the ${config.passMark || 70}% pass mark. Don't write the real test yet. Review what you missed below, then study before booking.`
+            ? `You met the ${config.passMark || 70}% practice target. Check the explanations before your next attempt.`
+            : `Review what you missed below, then try again. Your practice target is ${config.passMark || 70}%.`
           }
         </div>
         <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
@@ -203,7 +210,7 @@
       <div class="cta-box">
         <h3>Ready for the full study guide?</h3>
         <p>Review your missed questions first. Check the ${config.guideName || 'Dirt School'} guide details before you buy.</p>
-        <a class="btn" id="guide-link" href="${config.guideUrl || 'https://dirtschool.gumroad.com'}" target="_blank" rel="noopener">Get the Full Guide — $9.99 →</a>
+        <a class="btn" id="guide-link" href="${config.guideUrl || 'https://dirtschool.gumroad.com'}" target="_blank" rel="noopener">Get the Full Guide — CAD $9.99 →</a>
       </div>
       <div class="review-section" id="review-section" style="display: none;">
         <h3>Answer Review</h3>
