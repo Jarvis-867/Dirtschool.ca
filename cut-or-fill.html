@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cut or Fill? • Dirt School</title>
+<style>
+@font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}.grid{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(330px,1fr);background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #28271813}.field{background:#28302d;color:white;display:flex;flex-direction:column;min-width:0}.strip{padding:14px 20px;font-size:16px}.strip b{color:#ffac50}.key{display:flex;align-items:center;gap:8px}.key:before{content:"";width:28px;border-top:3px dashed #72ffe1}#scene{display:block;width:100%;background:#a4d5df;flex:auto;min-height:0}.readings{display:flex;background:#202723;padding:17px 0;flex-wrap:wrap}.reading{padding:0 5%;flex:1;border-right:1px solid #ffffff30}.reading:last-child{border:none}.reading span{color:#c5cec6;display:block;font-size:16px}.reading b{font:32px H;white-space:nowrap}form{padding:25px;display:flex;flex-direction:column;gap:15px}#task{font-size:18px}.choices{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}button[aria-pressed=true]{background:#222c26;color:white;border-color:#222c26}.choices button{font:22px H;min-height:56px}label{font-size:16px;font-weight:700}.entry{display:flex;align-items:center;border:1px solid #949c96;border-radius:5px;margin-top:5px;padding-right:14px}.entry input{border:none;width:100%;padding:10px 12px;font-size:22px;font-weight:bold;background:none}.entry:has(:disabled){background:#eee}#submit{background:#ff932e;border:0;width:100%;font-size:20px;min-height:52px}#submit:hover{background:#ffab50}#feedback{font-size:16px;background:#fff1dd;padding:12px;border-left:4px solid #d87915}#feedback:empty{display:none}#feedback.good{background:#e6f5eb;border-color:#16704a}summary{font-size:16px;cursor:pointer;text-decoration:underline}details p{font-size:16px;margin-top:7px}.route{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:20px 0}.stop{padding:10px 4px;border-top:5px solid #c8cdc6;font-size:16px;font-weight:bold}.stop.current{border-color:#ef8017}.stop.done{border-color:#267652;color:#265e45}.bottom{font-size:15px;color:#515b54;padding-bottom:25px}.bottom button{background:none;border:none;text-decoration:underline;flex:none}#scene text{font-family:B,Arial;font-weight:700}.sky{fill:#fff;opacity:.75}
+@media(max-width:850px){.grid{display:block}.wrap{width:min(96%,650px)}form{padding:16px;gap:11px}.intro{padding:13px 4px}.cap{font-size:12px}.route{grid-template-columns:repeat(3,1fr)}header .wrap{height:52px}.strip{padding:8px 10px;font-size:14px}.reading b{font-size:25px}.reading span{font-size:14px}.readings{padding:8px 0}.choices button{min-height:46px;font-size:19px}h2{font-size:28px}.brand{font-size:24px}.brand img{width:32px}header a{font-size:14px}#task{font-size:17px}.score{font-size:16px}.score small{font-size:13px}.bottom{align-items:start}.reading{padding:0 3%}.stop{font-size:14px}}
+</style>
+<header><div class="wrap"><div class="brand"><img src="/img/excavator-small.webp" alt=""><span>Dirt<span>School</span></span></div><a href="/#learn-grade">← Grading lessons</a></div></header>
+<main class="wrap"><div class="row intro"><div><div class="cap">Operator practice</div><h1>Cut or Fill?</h1></div><div class="score" id="score"></div></div>
+<div class="grid"><section class="field"><div class="row strip"><b id="site"></b><span class="key">Finished grade</span></div>
+<svg id="scene" viewBox="0 0 800 420" role="img" aria-label="Side view of a dozer on a pad. The dashed line marks finished grade. Elevation differences are exaggerated." preserveAspectRatio="xMidYMid meet">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#92cbd9"/><stop offset=".6" stop-color="#ffedc7"/></linearGradient>
+<linearGradient id="soil" x2="0" y2="1"><stop stop-color="#b57040"/><stop offset="1" stop-color="#603f30"/></linearGradient>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#ffcf44"/><stop offset="1" stop-color="#e98816"/></linearGradient>
+<pattern id="grit" width="87" height="57" patternUnits="userSpaceOnUse"><path d="M4 7l8 -2 3 5 -7 2zM40 36l10 -4 6 6 -12 2zM71 18l6 -1 -4 4z" fill="#331d15" opacity=".27"/><path d="M22 25l6 -2M64 46l9 -2M50 10h3M9 52h6" stroke="#ffc884" opacity=".46" stroke-width="3"/></pattern>
+<clipPath id="earth"><path id="surface"/></clipPath>
+<g id="pine"><path d="M0 0L-10 0 -5 -12 -9 -12 -4 -22 -7 -22 0 -42 7 -22 4 -22 9 -12 5 -12 10 0Z"/></g>
+<g id="wheel"><circle r="15" fill="#4b4840" stroke="#161d1a" stroke-width="3"/><circle r="9" fill="#c78626"/><path d="M-8 0H8M0 -8V8" stroke="#674720" stroke-width="3"/><circle r="4" fill="#322f25"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V420H0Z"/><circle cx="618" cy="78" r="43" fill="#fff3c2"/>
+<path class="sky" d="M38 59Q58 45 78 48Q105 14 140 45Q173 37 187 53L238 59ZM325 90Q354 71 390 81Q412 52 451 79L517 90Z"/>
+<path fill="#98aba7" d="M0 144L110 77 138 90 187 65 301 148 372 114 425 133 536 75 602 121 708 56 800 115V290H0"/>
+<path fill="#e6e7d8" d="M138 90L187 65 244 106 196 89 179 96 186 81ZM645 95L708 56 770 96 721 80 697 88 706 71Z"/>
+<path fill="#617f7a" d="M0 131L91 154 152 121 270 169 409 122 522 158 651 121 715 145 800 110V292H0"/>
+<g id="trees"/><path d="M0 188L155 172 290 206 500 179 662 201 800 174V330H0" fill="#948963"/>
+<g clip-path="url(#earth)"><path fill="url(#soil)" d="M0 165H800V420H0Z"/><path fill="#593c30" opacity=".48" d="M0 330Q170 359 340 329T800 339V420H0Z"/><path d="M0 359Q105 372 240 357T520 369T800 352" stroke="#cd905b" stroke-width="9" opacity=".38" fill="none"/><path fill="url(#grit)" d="M0 160H800V420H0Z"/></g>
+<path id="edge" fill="none" stroke="#52341f" stroke-width="7"/>
+<g id="stake"><path stroke="#47372c" stroke-width="12" d="M0 0V-98"/><path stroke="#edbc78" stroke-width="7" d="M0 0V-98"/><path fill="#f05c39" d="M-6 -105L44 -100 34 -90 46 -80 -6 -84Z"/></g>
+<g id="iron" stroke="#25251e" stroke-width="3" stroke-linejoin="round">
+<path fill="#292f2d" d="M-214 -47H-71L-39 -28 -48 -10H-203Z"/>
+<path fill="url(#paint)" d="M-212 -84H-182V-94H-117L-108 -84 -50 -80 -43 -43 -98 -35 -186 -41 -215 -57Z"/>
+<path fill="#314a50" d="M-184 -85L-181 -136H-126L-116 -85Z" stroke-width="6"/>
+<path d="M-177 -130H-161V-94H-180ZM-155 -130H-132L-125 -94H-155Z" fill="#82b9c2"/>
+<path fill="#ffe886" d="M-186 -142H-115V-134H-188Z"/>
+<path fill="#33352e" d="M-92 -84V-119H-84V-84M-95 -120L-83 -126 -79 -119Z"/>
+<path stroke="#43351f" stroke-width="4" d="M-102 -69H-75M-102 -61H-75M-102 -53H-75"/>
+<path fill="#343633" d="M-210 -48L-168 -63H-116L-67 -43Q-37 -20 -65 -3H-201Q-233 -16 -210 -48Z"/>
+<path id="track" fill="none" stroke="#797569" stroke-dasharray="6 4" stroke-width="6" d="M-210 -48L-168 -63H-116L-67 -43Q-37 -20 -65 -3H-201Q-233 -16 -210 -48Z"/>
+<use href="#wheel" x="-194" y="-24"/><use href="#wheel" x="-145" y="-44"/><use href="#wheel" x="-78" y="-24"/>
+<path stroke="#e99a22" stroke-width="9" d="M-167 -20L-19 -20"/>
+<path stroke="#474943" stroke-width="10" d="M-54 -75L-14 -34"/><path stroke="#e5ddd0" stroke-width="5" d="M-54 -75L-14 -34"/>
+<path fill="url(#paint)" d="M-33 -57L-11 -55Q-22 -29 -1 -3L-17 -4Q-36 -25 -33 -57Z"/><path stroke="#ece6da" stroke-width="4" d="M-10 -5L0 -3"/>
+</g>
+<g id="target"><path d="M0 0H800" stroke="#183e37" stroke-width="7"/><path d="M0 0H800" stroke="#77ffe0" stroke-width="4" stroke-dasharray="17 9"/></g>
+<g id="measure"><path id="dim" stroke="white" stroke-width="3" fill="none"/><rect x="504" y="-19" width="100" height="38" rx="5" fill="#1d302c"/><text id="gap" x="554" y="8" text-anchor="middle" font-size="24" fill="white">? m</text></g>
+</svg><div id="readings" class="readings"></div></section>
+<form id="panel"><div class="cap" id="level"></div><h2 id="title"></h2><p id="task"></p>
+<div class="choices" role="group" aria-label="Choose the work"><button type="button">↓ Cut</button><button type="button">↑ Fill</button><button type="button">On grade</button></div>
+<label>Depth in metres<div class="entry"><input id="depth" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="9"><b>m</b></div></label>
+<div id="feedback" role="status"></div><button id="submit">Check my answer</button><details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
+<div class="route" id="route"></div><div class="row bottom"><span id="save"></span><button id="restart">Start over</button></div></main>
+<script>
+const $=id=>document.getElementById(id), fmt=n=>(n/100).toFixed(2), buttons=[...document.querySelectorAll('.choices button')];
+const rounds=[
+['Pad','The building pad',10235,10210,'Compare the existing ground with the finished grade. What work is needed here?', 'Subtract the lower elevation from the higher one. If the ground is high, take material off.', '102.35 − 102.10 = 0.25 m. Remove 25 cm.'],
+['Low spot','The low corner',9872,9900,'The pad drops off at this corner. Bring it to the design elevation.', 'If the ground is below the design, it needs material. Think in centimetres.', '99.00 − 98.72 = 0.28 m. Bring the ground up 28 cm.'],
+['Stake','Read the stake',8750,8715,'The crew uses C for cut and writes depths in centimetres. The mark at this point reads C 35. Enter the depth in metres.', 'There are 100 centimetres in one metre.', 'C means cut here. 35 ÷ 100 = 0.35 m. The target is 87.15 m.','Stake mark','C 35'],
+['Slope','Up the access road',10022,10040,'Design starts at 100.00 m and rises 2% over 20 m of horizontal run. At the far end, ground is 100.22 m. What’s needed there?', 'Find the rise first. Multiply 20 m by 0.02, add it to the starting elevation, then compare.', '20 × 0.02 = 0.40 m of rise. Design is 100.40 m here. The ground needs 0.18 m of fill.','Design slope','+2%'],
+['Laser','Check the rod',5418,5405,'The laser plane is at 55.60 m. An upright rod on the ground reads 1.42 m. Finished grade is 54.05 m. What’s needed?', 'Ground elevation equals laser elevation minus the rod reading. Compare the result with 54.05 m.', '55.60 − 1.42 = 54.18 m. That’s 0.13 m above design. A larger rod reading means lower ground for the same laser plane.','Rod reading','1.42 m'],
+['GPS','Final grade check',7630,7630,'The GPS display shows the cutting edge resting on the ground at 76.30 m. The model calls for 76.30 m at that point. What do you do?', 'Compare the two readings at the same point. Sometimes there’s no dirt to move.', 'Both readings are 76.30 m. Leave this spot alone.']
+];
+const key='dirtschool.cutfill.v1';
+let state={n:0,miss:false,first:0},available=true,choice=-1,solved=false,frame=0;
+try{
+ const a=JSON.parse(localStorage.getItem(key));
+ if(a&&Number.isInteger(a.n)&&a.n>=0&&a.n<=6&&Number.isInteger(a.first)&&a.first>=0&&a.first<=a.n&&typeof a.miss==='boolean')state=a;
+ localStorage.setItem(key,JSON.stringify(state))
+}catch{available=false}
+function save(){
+ if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ $('save').textContent=(available?'Progress saved in this browser. ':'Storage blocked. Progress lasts for this visit. ')+'Side view at one point. Vertical differences exaggerated.'
+ $('score').innerHTML=state.n+' of 6 complete<small>'+state.first+' right first try</small>'
+ $('route').innerHTML=rounds.map((r,i)=>'<div class="stop '+(i<state.n?'done':i===state.n?'current':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+r[0]+'</div>').join('')
+}
+let trees='';
+for(let i=0;i<67;i++)trees+='<use href="#pine" transform="translate('+i*12+' '+(194-14*Math.cos(i/4))+') scale('+(0.58+(i*37%17)/18)+')" fill="'+(i%3?'#435e50':'#344f48')+'"/>';
+$('trees').innerHTML=trees;
+let ground,design;
+function draw(p){
+ const y=ground,d=design,travel=Math.max(0,(p-.16)/.84),x=245+560*travel,front=x-4;
+ const pad=y+(d-y)*Math.min(1,p/.16);
+ $('stake').style.opacity=String(Math.max(0,1-12*p));
+ const points=t=>t<=front?pad:t>=front+25?y:pad+(y-pad)*(t-front)/25;
+ const line='M0 '+points(0)+' L'+Math.max(0,front)+' '+points(Math.max(0,front))+' L'+Math.max(0,front+25)+' '+y+' H900';
+ $('surface').setAttribute('d',line+' V430H0Z');$('edge').setAttribute('d',line);
+ $('target').setAttribute('transform','translate(0 '+d+')');
+ $('stake').setAttribute('transform','translate(724 '+points(724)+')');
+ $('measure').setAttribute('transform','translate(0 '+((y+d)/2)+')');
+ const h=Math.abs(y-d)/2;
+ $('dim').setAttribute('d','M620 '+(-h)+'h22m-11 0V'+h+'m-11 0h22');
+ $('measure').style.display=p>0?'none':'';
+ if(!h){$('dim').setAttribute('d','');$('measure').style.display='none'}
+ const z=pad;
+ $('iron').setAttribute('transform','translate('+x+' '+z+')');
+ $('track').setAttribute('stroke-dashoffset',-travel*560);
+}
+function animate(){
+ const start=performance.now();
+ function tick(t){
+  let p=Math.min(1,(t-start)/2400);
+  draw(p);
+  if(p<1)frame=requestAnimationFrame(tick)
+ }
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||ground===design)draw(1);
+ else frame=requestAnimationFrame(tick)
+}
+function readings(r,finished){
+ const values=finished?['Ground now',fmt(r[3])+' m','Finished grade',fmt(r[3])+' m']:r[0]==='Laser'?[r[7],r[8],'Finished grade','54.05 m']:['Ground',fmt(r[2])+' m',r[7]||'Finished grade',r[8]||fmt(r[3])+' m'];
+ $('readings').innerHTML=[0,2].map(i=>'<div class="reading"><span>'+values[i]+'</span><b>'+values[i+1]+'</b></div>').join('')
+}
+function message(s,good=false){$('feedback').textContent=s;$('feedback').className=good?'good':''}
+function select(i){
+ choice=i;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('depth').disabled=i===2;if(i===2)$('depth').value='0.00';else if($('depth').value==='0.00')$('depth').value='';
+ message()
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i))
+function load(){
+ cancelAnimationFrame(frame);save();solved=false;
+ const i=Math.min(state.n,5),r=rounds[i],done=state.n===6;
+ $('site').textContent=done?'On grade':'Station 0'+(i+1);
+ $('level').textContent=done?'6 of 6 complete':'Challenge 0'+(i+1)+' / 06';
+ $('title').textContent=done?'Job finished':r[1];
+ $('task').textContent=done?'You solved all six checks. '+state.first+' right on the first try.':r[4];
+ $('hint').open=false;$('tip').textContent=r[5];
+ for(const el of document.querySelectorAll('.choices,form label,details'))el.hidden=done;
+ document.querySelector('.choices').style.display=done?'none':'grid';
+ buttons.forEach(b=>b.disabled=false);
+ $('depth').value='';select(-1);$('submit').textContent=done?'Practise again':'Check my answer';
+ ground=250;design=ground+Math.sign(r[2]-r[3])*(Math.abs(r[2]-r[3])?32+Math.abs(r[2]-r[3]):0);
+ draw(0);readings(r,done);
+ if(done){$('measure').style.display='none';message('Both elevations match. No cut or fill needed.',true)}
+}
+function startOver(){
+ if(!confirm('Start the six challenges again? This resets only the simulator.'))return;
+ state={n:0,first:0,miss:false};load();window.scrollTo(0,0)
+}
+$('restart').onclick=startOver;
+$('panel').onsubmit=e=>{
+ e.preventDefault();
+ if(solved){load();window.scrollTo(0,0);return}
+ if(state.n===6){startOver();return}
+ const r=rounds[state.n],delta=r[2]-r[3],correct=delta>0?0:delta<0?1:2;
+ if(choice<0)return message('Choose cut, fill or on grade first.');
+ const raw=$('depth').value.trim().replace(',','.');
+ if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw))return message('Enter a positive depth in metres, with up to two decimal places.');
+ const n=Math.round(Number(raw)*100);
+ if(choice!==2&&!n)return message('For zero depth, choose On grade.');
+ if(choice!==correct||n!==Math.abs(delta)){
+   state.miss=true;save();
+   if(choice!==correct)return message('Check the direction. High ground needs a cut, low ground needs fill. Matching elevations need neither.');
+   const after=delta+(choice===0?-n:n);
+   return message('Right direction. That would leave this point '+fmt(Math.abs(after))+' m too '+(after>0?'high.':'low.')+' Try the depth again.')
+ }
+ solved=true;if(!state.miss)state.first++;state.n++;state.miss=false;save();
+ buttons.forEach(b=>b.disabled=true);$('depth').disabled=true;$('hint').open=false;
+ message('Right. '+r[6],true);$('submit').textContent=state.n===6?'See results →':'Next challenge →';
+ readings(r,true);$('site').textContent='On grade';animate();
+ if(innerWidth<=850)$('scene').scrollIntoView({block:'start'});
+};
+load()
+</script></html>

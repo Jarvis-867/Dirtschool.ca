@@ -42,6 +42,20 @@
    }catch{available=false}
    render();
  }
+ const sim=document.createElement('a');
+ sim.href='/cut-or-fill';
+ sim.className='btn';
+ sim.textContent='Try the cut or fill simulator →';
+ cards[2].querySelector('.lp-check').before(sim);
+ function simProgress(){
+   try{
+     const completed=JSON.parse(localStorage.getItem('dirtschool.cutfill.v1'))?.n;
+     sim.textContent=completed===6?'✓ Cut or fill • 6/6 complete':completed?'Resume cut or fill • '+completed+'/6 complete →':'Try the cut or fill simulator →';
+   }catch{}
+ }
+ simProgress();
+ window.addEventListener('pageshow',simProgress);
+ window.addEventListener('storage',simProgress);
  function next(){
    for(let offset=0;offset<cards.length;offset++){
      const i=(last+offset)%cards.length;
