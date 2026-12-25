@@ -1,0 +1,43 @@
+/* practice tests, cheat sheets and printable forms: same look on screen, print rules untouched */
+@media screen{
+:root{--bg:#eef0ee;--bg-card:#fff;--bg-card-hover:#f6f7f6;--bg-card-2:#eef0ee;--border:#c9d0cb;--border-active:#262b2a;--text:#262b2a;--text-muted:#56605c;--accent:#b54407;--accent-hover:#8f3503;--correct:#1c7a3f;--incorrect:#bb2a1c;--good:#1c7a3f;--critical:#bb2a1c;--warning:#b54407}
+body{padding:0;font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55}
+main.tool{padding:34px 22px 50px}
+.container{max-width:920px}
+.header{text-align:left;padding:0 0 22px;border-bottom:1px solid var(--border);margin-bottom:26px}
+.header h1,.header-page h1{font:700 clamp(36px,5.6vw,56px)/1.02 var(--head);letter-spacing:0}
+.header h1 .accent,.header-page h1 .accent,.form-title .accent{color:inherit}
+.header p,.header .subtitle{font-size:19px}
+h2,h3{font-family:var(--head);letter-spacing:0;text-transform:none}
+.start-screen,.question-card,.results-card,.section,.form-sheet,.progress-bar,.info-card,.option,.review-item{border-radius:0}
+.start-screen{background:var(--plan);border:0;border-top:6px solid var(--orange);text-align:left;padding:32px}
+.start-screen h2{font-size:32px;margin-bottom:10px}
+.start-screen .test-info{gap:0;margin:22px 0}
+.info-card{background:none;border:0;border-left:3px solid var(--ink);padding:2px 14px}
+.info-card .label{text-transform:none;letter-spacing:0;font-size:15px}.info-card .value{color:var(--ink);font:700 30px/1.1 var(--head)}
+.btn{background:var(--orange);color:#1c1f1e!important;border:2px solid var(--orange);border-radius:3px;text-transform:none;letter-spacing:0;font:600 18px/1.2 var(--body);padding:14px 24px;transform:none!important}
+.btn:hover{background:#ff9526}
+.btn-secondary{background:none;border-color:var(--ink);color:var(--ink)!important}.btn-secondary:hover{background:var(--plan);border-color:var(--ink)}
+.progress-fill{background:var(--orange)}.progress-fill-wrap{height:10px;border-radius:0;background:var(--plan)}
+.progress-bar{border:0;border-bottom:2px solid var(--ink);top:0;margin-bottom:26px;padding:12px 0}
+.timer{font-family:var(--body);color:var(--ink);font-variant-numeric:tabular-nums}
+.section{border:0;border-top:3px solid var(--ink);padding:18px 0 8px;background:none}
+.section h2{color:var(--ink);font-size:29px;text-transform:none;letter-spacing:0;border:0;padding:0;margin-bottom:10px}
+.section h3{font-size:22px}
+th{background:var(--ink);color:#fff;text-transform:none;letter-spacing:0;font-size:16px;font-weight:600}
+.callout{border-radius:0}
+[class*=cta]{border-radius:0!important}
+:is(.cta-box,.guide-cta,.upsell,[class*=cta]) p{color:#dfe5e1!important}
+[class*=cta]:not(.cta-box,.upsell,.guide-cta){background:var(--ink)}
+[class*=cta] :is(h2,h3,strong){color:#fff}
+.print-bar{justify-content:flex-start}
+.form-title{font-family:var(--head);text-transform:none;letter-spacing:0;font-size:30px}
+.field label{text-transform:none;letter-spacing:0;font-size:15px}
+.formula,code{font-family:var(--body)!important;color:var(--ink)!important;font-weight:600}
+.form-table th,.section-h{color:#fff}
+.section-h{background:var(--ink)!important;border:0!important;text-transform:none;letter-spacing:0;font-size:17px}
+a:not(.btn,.ds-top a,.ds-foot a){color:var(--link)}
+}
+@media screen and (max-width:560px){.form-sheet{padding:20px 14px;overflow-x:auto}}
+@media(max-width:560px){.start-screen{padding:24px 20px}}
+@media print{.ds-top,.ds-foot{display:none!important}}

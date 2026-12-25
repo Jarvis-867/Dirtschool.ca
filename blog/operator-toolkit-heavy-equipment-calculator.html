@@ -8,30 +8,21 @@
 
     <meta name="description" content="Free offline calculator for heavy equipment operators. Cut/fill volume, trench calculations, daily logbook, pre-trip checklist. Works offline with no internet required.">
     <meta name="keywords" content="heavy equipment calculator, operator tool, cut fill volume, trench calculator, construction app, offline calculator">
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; }
-        h1 { color: #000; font-size: 2em; margin-bottom: 0.5em; }
-        h2 { color: #ff8c00; font-size: 1.5em; margin-top: 1.5em; border-bottom: 2px solid #ff8c00; padding-bottom: 0.5em; }
-        h3 { color: #ff8c00; font-size: 1.2em; }
-        .article-meta { color: #999; font-size: 0.9em; margin-bottom: 2em; }
-        .feature-list { list-style: none; padding: 0; }
-        .feature-list li { padding: 8px 0; padding-left: 2em; position: relative; }
-        .feature-list li:before { content: "✓"; position: absolute; left: 0; color: #ff8c00; font-weight: bold; }
-        .calc-example { background: #fff3e0; padding: 15px; border-left: 4px solid #ff8c00; margin: 15px 0; }
-        code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
-        blockquote { border-left: 4px solid #1a472a; padding-left: 20px; margin-left: 0; color: #666; font-style: italic; }
-        .cta { background: #ff8c00; color: white; padding: 20px; border-radius: 8px; margin: 30px 0; text-align: center; }
-        .cta p { margin: 0; }
-    </style>
+    <link rel="preload" href="/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1b1b1a">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-    <h1>Heavy Equipment Operator Toolkit: The Calculator You Need on Every Jobsite</h1>
+<header class="ds-top"><div class="in"><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><nav aria-label="Main"><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets.html">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a class="go" href="/#products">Study guides</a></nav><details class="ds-menu"><summary>Menu</summary><div><a href="/#products">Study guides</a><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets.html">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a href="/blog/free-templates.html">Free templates</a><a href="/glossary/">Glossary</a></div></details></div></header>
+<main class="page"><h1>Heavy Equipment Operator Toolkit: The Calculator You Need on Every Jobsite</h1>
     <div class="article-meta">Posted April 14, 2026 | Category: Tools &amp; Resources | Read time: 5 min</div>
     
-    <div style="background:#0d0d0d;color:#f0ede8;padding:20px;border-radius:8px;border-left:4px solid #e8a020;margin-bottom:30px;">
-        <p style="margin:0 0 10px 0;font-weight:700;font-size:1.1em;">👉 Ready to use it?</p>
-        <p style="margin:0 0 12px 0;color:#aaa;">Get the complete Operator Toolkit on Gumroad — $9.99 one-time purchase, works offline forever.</p>
-        <a href="https://dirtschool.gumroad.com/l/heo-toolkit" style="display:inline-block;background:#e8a020;color:#0d0d0d;padding:10px 20px;border-radius:6px;font-weight:700;text-decoration:none;">Get the Toolkit →</a>
+    <div class="panel">
+        <p>Ready to use it?</p>
+        <p>Get the complete Operator Toolkit on Gumroad — $9.99 one-time purchase, works offline forever.</p>
+        <a class="btn" href="https://dirtschool.gumroad.com/l/heo-toolkit">Get the Toolkit</a>
     </div>
     
     <h2>The Problem: Math on Muddy Jobsites</h2>
@@ -149,9 +140,9 @@
     <p><strong>Have suggestions?</strong> Email us with what would actually save you time on a jobsite. We're still building.</p>
 
     <hr>
-    <p style="color: #999; font-size: 0.9em;">Operator Toolkit is built by people who understand construction. No corporate buzzwords. Just tools that work.</p>
+    <p>Operator Toolkit is built by people who understand construction. No corporate buzzwords. Just tools that work.</p>
 <!-- FREE CRAM SHEET DOWNLOAD: wording/link/style live in /assets/cram-sheet-cta.js -->
-<div data-cram-cta><p style="text-align:center;margin:2rem 0;"><a href="/free-cram-sheet.pdf">Download the free cram sheet (PDF)</a></p></div>
+
 <script src="/assets/cram-sheet-cta.js" defer></script>
 <script>
 // Auto-link operator terms to glossary
@@ -178,19 +169,21 @@ const glossaryTerms = {
   'loader': '/glossary/#L',
   'ADT': '/glossary/#A'
 };
-document.querySelectorAll('p, li, td, h2, h3').forEach(el => {
-  if (el.querySelectorAll('a').length === 0) {
+const linked = new Set(); // link the first mention only
+document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
+  if (!el.closest('.meta,.article-meta,.cta-box,.ds-foot') && el.querySelectorAll('a').length === 0) {
     let text = el.innerHTML;
     Object.keys(glossaryTerms).forEach(term => {
-      const regex = new RegExp(`\\b${term}\\b`, 'gi');
-      text = text.replace(regex, `<a href="${glossaryTerms[term]}" style="color:#ff8c00;text-decoration:underline;cursor:pointer;">$&</a>`);
+      if (linked.has(term)) return;
+      const regex = new RegExp(`\\b${term}\\b(?![^<]*>)`, 'i');
+      const next = text.replace(regex, `<a href="${glossaryTerms[term]}">$&</a>`);
+      if (next !== text) { linked.add(term); text = next; }
     });
     el.innerHTML = text;
   }
 });
 </script>
 
-<!-- Disqus Comments -->
 <div id="disqus_thread"></div>
 <script>
     var disqus_config = function () {
@@ -201,7 +194,10 @@ document.querySelectorAll('p, li, td, h2, h3').forEach(el => {
         var d = document, s = d.createElement('script');
         s.src = 'https://dirtschool.disqus.com/embed.js';
         s.setAttribute('data-timestamp', +new Date());
-        (d.head || d.body).appendChild(s);
+        var go = function () { (d.head || d.body).appendChild(s); }, box = d.getElementById('disqus_thread');
+        if (!('IntersectionObserver' in window)) return go();
+        var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); go(); } }, { rootMargin: '600px' });
+        io.observe(box);
     })();
 </script>
 <noscript>Please enable JavaScript to view the comments.</noscript>
@@ -229,24 +225,25 @@ window.shareToReddit = window.shareToReddit || function() {
 </script>
 
 
-<!-- RELATED RESOURCES CTA (INJECTED) -->
-<section style="background:#111;border:1px solid #333;border-radius:12px;padding:2rem;margin-top:3rem;">
-<div style="max-width:600px;">
-<p style="font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#e8a020;margin-bottom:1rem;">Related Resources</p>
-<h3 style="font-size:1.2rem;font-weight:800;margin-bottom:1.5rem;color:#f0ede8;">Continue Learning</h3>
-<div style="display:grid;gap:1rem;">
-<a href="https://dirtschool.gumroad.com/l/heo-toolkit" style="display:block;padding:1rem;background:#0d0d0d;border:1px solid #222;border-radius:8px;color:#e8a020;text-decoration:none;transition:border-color 0.2s;font-weight:700;">
-Operator Toolkit →
-</a>
-<a href="https://dirtschool.gumroad.com/l/heo-log" style="display:block;padding:1rem;background:#0d0d0d;border:1px solid #222;border-radius:8px;color:#e8a020;text-decoration:none;transition:border-color 0.2s;font-weight:700;">
-Heavy Equipment Log System →
-</a>
-<a href="https://dirtschool.gumroad.com/l/job-safety" style="display:block;padding:1rem;background:#0d0d0d;border:1px solid #222;border-radius:8px;color:#e8a020;text-decoration:none;transition:border-color 0.2s;font-weight:700;">
-Job Site Safety System →
-</a>
+<section class="panel">
+<div>
+<p class="kicker">Related Resources</p>
+<h3>Continue Learning</h3>
+<div>
+<a class="linkbox" href="https://dirtschool.gumroad.com/l/heo-toolkit">
+Operator Toolkit</a>
+<a class="linkbox" href="https://dirtschool.gumroad.com/l/heo-log">
+Heavy Equipment Log System</a>
+<a class="linkbox" href="https://dirtschool.gumroad.com/l/job-safety">
+Job Site Safety System</a>
 </div>
 </div>
-</section>
-
+</section></main>
+<div class="cramwrap"><div data-cram-cta><p><a href="/free-cram-sheet.pdf">Download the free cram sheet (PDF)</a></p></div></div>
+<footer class="ds-foot"><div class="in"><div><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><p>Built by operators, for operators.</p><p>© 2026 Dirt School</p></div>
+<div><h2>Practice</h2><ul><li><a href="/practice-tests/iuoe-practice-test">IUOE</a></li><li><a href="/practice-tests/red-seal-practice-test">Red Seal</a></li><li><a href="/practice-tests/nccer-practice-test">NCCER</a></li><li><a href="/practice-tests/airbrake-practice-test">Air brakes</a></li></ul></div>
+<div><h2>Free stuff</h2><ul><li><a href="/blog/free-cheat-sheets.html">Cheat sheets</a></li><li><a href="/blog/free-templates.html">Templates</a></li><li><a href="/free-cram-sheet.pdf">IUOE cram sheet</a></li><li><a href="/free-pretrip-checklist.html">Pre-trip checklist</a></li><li><a href="https://dirtcalculator.ca">Calculators</a></li></ul></div>
+<div><h2>Read</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/encyclopedia/">Encyclopedia</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
+<div><h2>More</h2><ul><li><a href="/#products">Study guides</a></li><li><a href="https://dirtschool.gumroad.com">Gumroad store</a></li><li><a href="https://www.youtube.com/@Dirt_School">YouTube</a></li></ul></div></div></footer>
 </body>
 </html>
