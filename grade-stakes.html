@@ -1,0 +1,183 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Read the Stake • Dirt School</title>
+<style>
+@font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;box-shadow:0 5px 20px #35281116;background:#fff;border-radius:10px;overflow:hidden}
+.field{background:#242c28;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.strip{padding:12px 18px;font-size:16px}.strip b{color:#ffb34e}
+#view{display:block;flex:none;aspect-ratio:660/420;width:100%;height:auto;margin:auto}
+#crew{padding:16px 20px;font-size:17px;background:#202723;min-height:85px}
+#crew b{color:#ffc067}
+form{padding:clamp(18px,2.3vw,32px);display:flex;flex-direction:column;gap:15px;justify-content:center}
+#check{background:#ff9226;border:none;font-size:20px;min-height:50px;width:100%}
+#check:hover{background:#ffad5c}
+#options{display:grid;gap:7px}
+#options button{text-align:left;padding:9px 14px}
+button[aria-pressed=true]{background:#23443e;color:white}
+button:disabled{cursor:default}
+#feedback{padding:12px;font-size:16px;background:#fff0da;border-left:4px solid #e68920}
+#feedback:empty,[hidden]{display:none!important}
+#feedback.good{background:#e2f2e7;border-color:#207350}
+summary{cursor:pointer;text-decoration:underline;font-size:16px}
+details p{padding-top:6px;font-size:16px}
+.controls{padding:14px;background:#f2f3ef;border-radius:6px}
+.controls button{width:48px;font-size:25px}
+output{font:bold 25px H;text-align:center}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:#1a635c;cursor:grab;min-height:34px}
+input[type=text]{width:100%;display:block;border:1px solid #919990;border-radius:5px;padding:11px;margin-top:6px;font-weight:bold;font-size:21px}
+label{font-size:16px;font-weight:bold}
+.route{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
+.route div{font-size:16px;font-weight:bold;padding:8px 0;border-top:5px solid #c7cdc5}
+.route .on{border-color:#f5821b}.route .done{border-color:#207350;color:#216847}
+.bottom{font-size:15px;padding-bottom:18px;color:#505853}.bottom button{background:none;border:none;text-decoration:underline;flex:none}
+#view text{font-family:B,sans-serif;font-weight:bold}
+#marker{cursor:ns-resize;touch-action:none}
+#view.plan #marker{cursor:ew-resize}
+@media(max-width:850px){.grid{display:block}.wrap{width:min(96%,590px)}header .wrap{height:50px}.brand{font-size:24px}.brand img{width:30px}header a{font-size:14px}.intro{padding:10px 3px}.intro h1{font-size:38px}.score{font-size:15px}.score small{font-size:13px}.cap{font-size:12px}.strip{padding:6px 10px;font-size:14px}#crew{min-height:0;padding:10px 12px;font-size:16px}form{gap:10px;padding:14px}h2{font-size:28px}#task{font-size:17px}.controls{padding:9px}.route{grid-template-columns:repeat(4,1fr);gap:4px}.route div{font-size:14px}}
+</style>
+<header><div class="wrap"><div class="brand"><img src="/img/excavator-small.webp" alt=""><span>Dirt<span>School</span></span></div><a href="/#learn-grade">← Grading lessons</a></div></header>
+<main class="wrap"><div class="row intro"><div><div class="cap">Operator practice</div><h1>Read the Stake</h1></div><div id="score" class="score"></div></div>
+<div class="grid"><section class="field">
+<div class="row strip"><b id="site"></b><span id="mode"></span></div>
+<svg id="view" viewBox="0 0 660 420" role="img" aria-labelledby="desc">
+<title id="desc"></title><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79b9d1"/><stop offset=".63" stop-color="#ffe7b9"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#e6b574"/><stop offset=".13" stop-color="#ffdfa3"/><stop offset=".74" stop-color="#efc88c"/><stop offset="1" stop-color="#ffe4ae"/></linearGradient>
+<linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#ad7045"/><stop offset="1" stop-color="#664631"/></linearGradient>
+<pattern id="grain" width="104" height="160" patternUnits="userSpaceOnUse"><path d="M9 -4Q18 70 9 170M22 -5Q14 100 22 164M67 -5Q77 22 67 80T67 162M85 0Q80 70 85 162M40 0V80M50 40L45 122" stroke="#aa6428" stroke-width="1.2" opacity=".28" fill="none"/><ellipse cx="70" cy="49" rx="3" ry="10" fill="#9a5b27" opacity=".24"/></pattern>
+<pattern id="rocks" width="81" height="43" patternUnits="userSpaceOnUse"><path d="M13 14l14 -4 5 7 -14 3ZM58 28l11 -1 4 4 -9 3Z" fill="#42281a" opacity=".32"/><path d="M0 33l10 -2M42 7l7 -2" stroke="#e6b377" stroke-width="3"/></pattern>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="none" stroke="#bbd2ce" stroke-width="1.5" d="M0 24V0H24"/></pattern>
+<g id="fir"><path d="M0 0L-12 0 -6 -16 -10 -16 -4 -28 -7 -28 0 -49 7 -28 4 -28 10 -16 6 -16 12 0Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H660V420H0Z"/><circle cx="285" cy="74" r="36" fill="#fff0c5"/>
+<path d="M0 118L80 58 169 109 207 78 299 137 391 63 437 103 543 35 660 128V281H0" fill="#809ea0"/>
+<path d="M466 84L543 35 610 88 546 59 519 82 529 60Z" fill="#f2ead9"/>
+<path fill="#537873" d="M0 165L175 126 300 173 432 117 580 144 660 96V296H0"/>
+<g id="forest"/><path fill="#9b905c" d="M0 213L195 189 318 221 546 178 660 202V300H0"/>
+<path fill="#bf9363" d="M0 285L320 180H365L660 275V330H0"/>
+<path fill="url(#dirt)" d="M0 272H660V420H0Z"/><path fill="url(#rocks)" d="M0 272H660V420H0Z"/>
+<path d="M0 273H660" stroke="#684328" stroke-width="5"/>
+<g id="lath" transform="translate(61 24) rotate(-3 66 159)">
+<path d="M0 0L139 0 153 9V328L139 333Z" fill="#85552e"/>
+<path fill="url(#wood)" d="M0 0H139V333H0Z"/><path fill="url(#grain)" d="M0 0H139V333H0Z"/>
+<path d="M131 14Q172 -4 207 13T290 6L275 24 294 34Q261 55 215 38T134 49Z" fill="#ef3d50"/>
+<path d="M132 28Q178 6 219 24T286 17" fill="none" stroke="#ff897d" stroke-width="6"/>
+<path d="M-4 12L145 20V45L-4 38Z" fill="#ff514f"/><path stroke="#ff9a7d" stroke-width="6" d="M-3 19L144 27"/>
+<g id="ink" fill="#211e19" text-anchor="middle"></g>
+</g>
+<g id="cross"><path d="M245 240H331V295H245Z" fill="url(#wood)" stroke="#855935" stroke-width="3"/><path fill="#855935" d="M331 240L346 232V284L331 295Z"/><path fill="#ffdea8" stroke="#734522" stroke-width="2" d="M245 240L260 232H346L331 240Z"/>
+<path d="M291 235v-7" stroke="#373632" stroke-width="4"/><ellipse cx="291" cy="228" rx="6" ry="2.6" fill="#373632"/>
+<path stroke="#202823" stroke-width="4" d="M332 240H640"/><path stroke="white" stroke-dasharray="10 7" stroke-width="3" d="M332 240H640"/>
+<rect x="246" y="300" width="92" height="38" rx="4" fill="#212a25"/><text x="292" y="326" text-anchor="middle" fill="white" font-size="22">HUB</text>
+<g id="ticks"></g></g>
+<g id="map" visibility="hidden"><rect x="238" y="36" width="404" height="353" rx="7" fill="#f5f4e5"/><rect x="238" y="36" width="404" height="353" fill="url(#paper)"/>
+<text x="440" y="80" text-anchor="middle" font-size="24">PLAN VIEW</text><path d="M440 105V332" stroke="#194f54" stroke-width="4" stroke-dasharray="12 6"/><path d="M423 125L440 102L457 125" fill="#194f54"/><text x="440" y="359" text-anchor="middle" font-size="23">Centreline</text>
+<path d="M260 220H620" stroke="#454b43" stroke-width="3"/><text x="260" y="265" font-size="22">Left</text><text x="568" y="265" font-size="22">Right</text><text x="440" y="311" text-anchor="middle" font-size="20">Facing increasing station</text></g>
+<g id="sketch" visibility="hidden"><rect x="238" y="36" width="404" height="353" rx="7" fill="#f5f4e5"/><rect x="238" y="36" width="404" height="353" fill="url(#paper)"/><g id="fig" fill="#143c36" font-size="22" text-anchor="middle"></g></g><g id="marker"><path id="rail" stroke="#193331" stroke-width="9"/><path id="line" stroke="#6affdc" stroke-width="5"/><rect x="-101" y="-22" width="202" height="44" rx="6" fill="#123d39" stroke="#76ffdd" stroke-width="2"/><text id="mark" text-anchor="middle" y="8" fill="white" font-size="24"/></g>
+</svg>
+<div id="crew"></div></section>
+<form id="panel"><div id="level" class="cap"></div><h2 id="title"></h2><p id="task"></p>
+<div id="controls" class="controls"><div class="row"><button type="button" id="minus" aria-label="Decrease">−</button><output id="result"></output><button type="button" id="plus" aria-label="Increase">+</button></div><input id="slide" type="range" aria-label="Move the marker"></div>
+<label id="entry"><span id="label"></span><input type="text" id="answer" autocomplete="off" inputmode="decimal" maxlength="10"></label>
+<div id="options"></div><div role="status" id="feedback"></div><button id="check">Check my answer</button>
+<details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
+<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.stakes.v1';
+const rounds=[
+['Cut','Set the grade',['1+120','C 0.45','HUB'],'C means cut. Distances are in metres from the top of the hub.','Drag the green line to the finished grade shown on the lath. The dashed line is the hub reference.','height',-45,'Cut puts grade below the reference. Each click is 0.05 m.','C 0.45 puts finished grade 45 cm below the hub top.'],
+['Fill','Same tape, different job',['1+140','F 30','cm'],'F means fill. This crew marked the depth in centimetres from the hub top.','Set the line in metres. The flagging is the same colour as before. Read the letters and units.','height',30,'Divide centimetres by 100. Fill goes above the reference.','30 cm = 0.30 m above the hub. The paint or flagging alone won’t tell you that.'],
+['Station','Find your station',['2+450','CL','F 0.10'],'CL means centreline. This job uses kilometre-plus-metre stationing, starting at 0+000 with no breaks.','How many metres along the alignment is this stake from the start?','Distance in metres',245000,'Each whole number before the plus sign represents 1,000 metres here.','2 × 1,000 + 450 = 2,450 m. The fill mark doesn’t change the station.'],
+['Offset','Pick the right side',['2+450','3.5 RT','O/S'],'O/S is offset from centreline in metres. RT means right when facing increasing station.','Place the stake on the plan. The arrow points along the road in the direction of increasing station.','offset',350,'Start on the centreline. Move right in half-metre steps.','The stake sits 3.50 m right of centreline. That’s horizontal distance, not depth.'],
+['Hub','Calculate finished grade',['2+470','C 0.28','HUB'],'The hub top is at 104.62 m. C is the cut from that reference to finished grade.','What finished elevation should you find at the marked point?','Elevation in metres',10434,'Subtract the cut from the hub elevation.','104.62 − 0.28 = 104.34 m. This hub is a reference, not the finished surface.'],
+['Slope','Read a side slope',['2+490','3H:1V','FILL'],'The slope is marked horizontal to vertical. It drops 1.50 m from the shoulder to the toe.','How far horizontally from the shoulder is the toe of this straight slope?','Horizontal distance in metres',450,'For each metre down, go three metres across.','3 × 1.50 = 4.50 m horizontally. The sloping face is longer.'],
+['Check','A missing unit',['2+510','C 25','?'],'This stake was left by a different crew. You don’t have their legend, units or reference point.','The last crew used centimetres. What would you do with this mark?','choice',2,'Ask yourself what the stake actually confirms.','Confirm the units, reference and location with the survey crew before moving dirt.',['Cut 0.25 m from the ground','Use the flagging to decide','Stop and confirm with survey']],
+['Final','The offset trap',['2+530','2 RT','F 0.40'],'Hub is 2 m right of the target. F 0.40 means finished grade at the target is 0.40 m above the hub top. Hub elevation is 99.80 m.','Existing ground at the target is 100.05 m. What work is needed there?','choice',1,'Find the design elevation from the hub first. Then compare it with the ground at the target.','99.80 + 0.40 = 100.20 m. Ground is 100.05 m, so fill 0.15 m at the target. The 2 m offset is horizontal.',['Fill 0.40 m','Fill 0.15 m','Cut 0.15 m','Cut 0.40 m']]
+];
+let state={n:0,first:0,miss:false},available=true,solved=false,choice=-1,r;
+try{const a=JSON.parse(localStorage.getItem(key));if(a&&Number.isInteger(a.n)&&a.n>=0&&a.n<=8&&Number.isInteger(a.first)&&a.first>=0&&a.first<=a.n&&typeof a.miss==='boolean')state=a}catch{available=false}
+function save(){
+ if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Practice drawings only. Check the job legend and survey reference.'
+ $('score').innerHTML=state.n+' of 8 complete<small>'+state.first+' right first try</small>';
+ $('route').innerHTML=rounds.map((v,i)=>'<div class="'+(i<state.n?'done':i===state.n?'on':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+v[0]+'</div>').join('');
+}
+for(let i=0;i<58;i++)$('forest').innerHTML+='<use href="#fir" transform="translate('+i*12+' '+(203-14*Math.cos(i/4))+') scale('+(0.65+i*37%17/23)+')" fill="'+(i%3?'#405d52':'#304e48')+'"/>';
+for(let j=-8;j<=8;j++)$('ticks').innerHTML+='<path stroke="#202823" stroke-width="3" d="M604 '+(240+j*17)+'h'+(j%2?12:23)+'"/>';
+const slide=$('slide');
+function msg(text,ok=false){$('feedback').textContent=text;$('feedback').className=ok?'good':''}
+function update(){
+ const n=Number(slide.value),plan=r[5]==='offset';
+ const t=n===0?(plan?'Centreline':'Hub top'):fmt(Math.abs(n))+' m '+(plan?(n<0?'left':'right'):(n<0?'below':'above'));
+ $('result').textContent=t;slide.setAttribute('aria-valuetext',t);$('mark').textContent=t;
+ $('marker').setAttribute('transform',plan?'translate('+(440+n*.25)+' 169)':'translate(477 '+(240-n*1.7)+')');
+ for(const k of ['line','rail'])$(k).setAttribute('d',plan?'M0 17V51h-7h14':'M-133 0H160');
+ if(!solved&&!dragging)msg('')
+}
+slide.oninput=update;
+$('minus').onclick=()=>{slide.stepDown();update()};
+$('plus').onclick=()=>{slide.stepUp();update()};
+let dragOffset=0,dragging=false;
+$('marker').onlostpointercapture=()=>{dragging=false;if(!solved)msg('')};
+$('marker').onpointerdown=e=>{if(!solved){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('view').getScreenCTM().inverse());dragging=true;dragOffset=r[5]==='offset'?p.x-440-Number(slide.value)*.25:p.y-240+Number(slide.value)*1.7;$('marker').setPointerCapture(e.pointerId)}};
+$('marker').onpointermove=e=>{
+ if(solved||!$('marker').hasPointerCapture(e.pointerId))return;
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('view').getScreenCTM().inverse());
+ slide.value=r[5]==='offset'?(p.x-440-dragOffset)/.25:(240-p.y+dragOffset)/1.7;update()
+};
+function load(){
+ save();solved=false;choice=-1;msg('');$('hint').open=false;
+ const end=state.n===8;r=rounds[Math.min(7,state.n)];
+ const plan=r[5]==='offset',move=plan||r[5]==='height',pick=r[5]==='choice';
+ $('level').textContent=end?'All 8 complete':'Challenge 0'+(state.n+1)+' / 08';
+ $('site').textContent=end?'Job complete':'Stake 0'+(state.n+1);
+ $('mode').textContent=plan?'Plan view':move?'Cross-section':'Field notes';
+ $('title').textContent=end?'That’s the last stake.':r[1];
+ $('task').textContent=end?'You read all eight stakes. '+state.first+' right on the first try. Head back to the grading lessons or run the course again.':r[4];
+ $('crew').innerHTML='<b>Survey notes · </b>'+r[3];
+ $('desc').textContent='Lath reads '+r[2].join(', ')+'. '+$('mode').textContent;
+ $('ink').innerHTML=r[2].map((t,i)=>'<text x="69" y="'+(106+i*80)+'" font-size="'+(t.length>5?36:42)+'" style="font-family:H,sans-serif" transform="rotate('+(i===1?2:-2)+' 68 150)">'+t+'</text>').join('')+'<path d="M14 125l110 -3M18 205l100 2" stroke="#392f23" stroke-width="3"/>';
+ const fig=r[0]==='Slope'?'<text x="440" y="86">SIDE SLOPE</text><path d="M309 155L594 250H309Z" stroke="#234f42" fill="#e6b674" stroke-width="4"/><text x="332" y="140">Shoulder</text><text x="590" y="231">Toe</text><text x="355" y="231">1.50 m</text><text x="454" y="281">? m across</text><text x="440" y="342">3 horizontal : 1 vertical</text>':r[0]==='Final'?'<text x="440" y="80">OFFSET DETAIL</text><path stroke="#204d4a" stroke-width="3" fill="none" d="M312 167V279M561 230V279M312 265H561M277 210H350M521 230H601"/><circle cx="312" cy="210" r="7"/><circle cx="561" cy="230" r="7"/><text x="330" y="129">Target point</text><text x="330" y="156">Ground 100.05</text><text x="555" y="160">Hub top</text><text x="555" y="187">99.80 m</text><text x="439" y="295">2 m offset</text><text x="440" y="353">Sketch • not to scale</text>':'';
+ $('sketch').setAttribute('visibility',fig?'visible':'hidden');$('fig').innerHTML=fig;
+ $('map').setAttribute('visibility',plan?'visible':'hidden');$('cross').setAttribute('visibility',plan?'hidden':'visible');
+ $('view').classList.toggle('plan',plan);$('marker').setAttribute('visibility',move?'visible':'hidden');
+ $('controls').hidden=!move;$('entry').hidden=move||pick;$('options').hidden=!pick||end;
+ $('hint').hidden=end;$('tip').textContent=r[7];$('label').textContent=r[5];$('answer').value='';
+ $('options').replaceChildren();
+ if(pick&&!end)r[9].forEach((v,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=v;
+  b.onclick=()=>{choice=i;[...$('options').children].forEach((x,j)=>x.setAttribute('aria-pressed',i===j));msg('')};$('options').append(b)
+ });
+ for(const x of document.querySelectorAll('.controls button,input'))x.disabled=false;
+ slide.min=plan?-400:-80;slide.max=plan?400:80;slide.step=plan?50:5;slide.value=0;update();
+ $('check').textContent=end?'Practise again':'Check my answer';
+}
+function reset(){if(confirm('Start all eight stakes again? Only this simulator will reset.')){state={n:0,first:0,miss:false};load();scrollTo(0,0)}}
+$('reset').onclick=reset;
+$('panel').onsubmit=e=>{
+ e.preventDefault();
+ if(solved){load();scrollTo(0,0);return}
+ if(state.n===8){reset();return}
+ let n;
+ if(!$('controls').hidden)n=Number(slide.value);
+ else if(r[5]==='choice'){if(choice<0)return msg('Pick one answer.');n=choice}
+ else{
+  let raw=$('answer').value.trim();
+  if(r[0]==='Station'&&/^\d{1,3},\d{3}$/.test(raw))raw=raw.replace(',','');
+  raw=raw.replace(',','.');
+  if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw))return msg('Enter a distance or elevation in metres, with up to two decimal places.');
+  n=Math.round(Number(raw)*100)
+ }
+ if(n!==r[6]){
+  state.miss=true;save();
+  if(r[5]==='choice')return msg(r[7]);
+  if(r[5]==='offset')return msg(n<0?'That’s on the left. Check RT.':'Move '+fmt(Math.abs(n-r[6]))+' m '+(n<r[6]?'right.':'left.'));
+  if(r[5]==='height')return msg('Your line is '+fmt(Math.abs(n-r[6]))+' m too '+(n>r[6]?'high.':'low.')+' Try again.');
+  return msg('That’s '+(n>r[6]?'too high. ':'too low. ')+r[7])
+ }
+ solved=true;if(!state.miss)state.first++;state.n++;state.miss=false;save();
+ for(const x of document.querySelectorAll('.controls button,input,#options button'))x.disabled=true;
+ $('hint').open=false;msg('Right. '+r[8],true);$('check').textContent=state.n===8?'See results →':'Next stake →'
+};
+load()
+</script></html>

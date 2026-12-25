@@ -56,6 +56,21 @@
  simProgress();
  window.addEventListener('pageshow',simProgress);
  window.addEventListener('storage',simProgress);
+ const stakes=document.createElement('a');
+ stakes.href='/grade-stakes';
+ stakes.className='btn';
+ stakes.style.marginBlock='10px';
+ sim.after(document.createElement('br'),stakes);
+ function stakeProgress(){
+   stakes.textContent='Try the grade stake simulator →';
+   try{
+     const n=JSON.parse(localStorage.getItem('dirtschool.stakes.v1'))?.n;
+     if(n>0)stakes.textContent=n===8?'✓ Grade stakes • 8/8 complete':'Resume grade stakes • '+n+'/8 complete →';
+   }catch{}
+ }
+ stakeProgress();
+ window.addEventListener('pageshow',stakeProgress);
+ window.addEventListener('storage',stakeProgress);
  function next(){
    for(let offset=0;offset<cards.length;offset++){
      const i=(last+offset)%cards.length;
