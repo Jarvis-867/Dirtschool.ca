@@ -202,8 +202,8 @@
       </div>
       <div class="cta-box">
         <h3>Ready for the full study guide?</h3>
-        <p>This is just a sample. The full ${config.guideName || 'Dirt School'} guide has more questions, full study plan, 10-minute cram sheet, and breakdowns of every exam trap.</p>
-        <a class="btn" href="${config.guideUrl || 'https://dirtschool.gumroad.com'}" target="_blank" rel="noopener">Get the Full Guide — $9.99 →</a>
+        <p>Review your missed questions first. Check the ${config.guideName || 'Dirt School'} guide details before you buy.</p>
+        <a class="btn" id="guide-link" href="${config.guideUrl || 'https://dirtschool.gumroad.com'}" target="_blank" rel="noopener">Get the Full Guide — $9.99 →</a>
       </div>
       <div class="review-section" id="review-section" style="display: none;">
         <h3>Answer Review</h3>
@@ -228,6 +228,24 @@
       </div>
     `;
 
+    const guideLink = $('#guide-link');
+    const albertaEditions = { 'iuoe-study-guide': 'iuoe-955', 'class-pretrip': 'class1-3-alberta' };
+    const original = guideLink.pathname.split('/').pop();
+    const isAB = new URLSearchParams(location.search).get('edition') === 'alberta';
+    if (albertaEditions[original]) {
+      if (isAB) guideLink.pathname = '/l/' + albertaEditions[original];
+      guideLink.textContent = 'Get the ' + (isAB ? 'Alberta' : original === 'class-pretrip' ? 'BC' : 'BC / Yukon') + ' guide · CAD $9.99';
+    }
+    guideLink.addEventListener('click', () => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'gumroad_click', {
+          page_path: location.pathname,
+          link_url: guideLink.href,
+          guide_id: guideLink.pathname.split('/').pop(),
+          placement: 'practice_test_results'
+        });
+      }
+    });
     $('#retake-btn').addEventListener('click', () => location.reload());
     $('#review-btn').addEventListener('click', () => {
       const r = $('#review-section');
