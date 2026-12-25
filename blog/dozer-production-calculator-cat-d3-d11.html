@@ -187,7 +187,7 @@
 
     <div class="cta">
         <p><strong>Calculate real dozer production for your job conditions. Use dirtcalculator.ca to factor slope, material, and distance.</strong></p>
-        <a href="https://dirtcalculator.ca">Try Dozer Calculator</a>
+        <a href="https://dirtcalculator.ca/dozer-production-calculator/">Try Dozer Calculator</a>
     </div>
 
     <h2>Bottom Line</h2>
@@ -240,7 +240,7 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
     <aside class="panel">
       <h4>Try the Dirt Calculator</h4>
       <p>Put these calculations to work with the free <strong>Dirt Calculator</strong> — offline, no signup required.</p>
-      <a class="btn" href="https://dirtcalculator.ca">Open Calculator</a>
+      <a class="btn" href="https://dirtcalculator.ca/dozer-production-calculator/">Open Calculator</a>
     </aside>
     
 <div id="disqus_thread"></div>
@@ -266,6 +266,8 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
 document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
     link.addEventListener('click', function(e) {
         gtag('event', 'gumroad_click', {
+          placement: 'article',
+          guide_id: this.pathname.split('/').pop() || 'store',
             'event_category': 'engagement',
             'event_label': this.href,
             'page_title': document.title,

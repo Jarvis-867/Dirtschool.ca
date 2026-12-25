@@ -76,8 +76,10 @@
 
   <div class="cta">
     <h3>The Complete Study Guide</h3>
-    <p>The Dirt School IUOE Study Guide includes the full 7-day plan, 100+ practice questions with explanations, formula reference sheet, and mechanical reasoning walkthrough — everything in one place so you're not hunting across 12 different websites the week before your test.</p>
-    <a href="https://dirtschool.gumroad.com/l/iuoe-study-guide" class="btn">Get the Study Guide</a>
+    <p>Work through 70 practice questions, then try a separate 40-question test. The 48-page PDF includes answer keys and a seven-day study plan.</p>
+    <p><strong>BC and Yukon · Local 115.</strong> The math and reasoning practice can help US applicants, but the admission steps are Canadian. Check your own local’s requirements.</p>
+    <a href="https://dirtschool.gumroad.com/l/iuoe-study-guide" class="btn">Preview the Local 115 guide · CAD $9.99</a>
+    <p><a href="/practice-tests/iuoe-practice-test">Try the free test</a> · <a href="/practice-tests/iuoe-practice-test?edition=alberta">Alberta Local 955 practice</a></p>
   </div>
 </div>
 <!-- FREE CRAM SHEET DOWNLOAD: wording/link/style live in /assets/cram-sheet-cta.js -->
@@ -146,6 +148,8 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
 document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
     link.addEventListener('click', function(e) {
         gtag('event', 'gumroad_click', {
+          placement: 'article',
+          guide_id: this.pathname.split('/').pop() || 'store',
             'event_category': 'engagement',
             'event_label': this.href,
             'page_title': document.title,

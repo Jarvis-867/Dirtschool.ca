@@ -140,12 +140,14 @@
   </div>
 
   <h2>More Practice</h2>
-  <p>For a full set of mixed questions — math and mechanical together — see <a href="/blog/iuoe-aptitude-test-practice.html">IUOE Aptitude Test Practice Questions</a>. That page includes 8 questions covering both sections with the same format you'll face on test day.</p>
+  <p>For a full set of mixed questions — math and mechanical together — see <a href="/blog/iuoe-aptitude-test-practice.html">IUOE Aptitude Test Practice Questions</a>. That page includes 8 questions covering both sections in a multiple-choice format. Your local’s test may differ.</p>
 
   <div class="cta">
     <h3>Need More Than 8 Questions?</h3>
-    <p>The Dirt School IUOE Study Guide has 100+ practice questions, every formula you need, full explanations, and a 7-day study plan. Built for operators who need to pass — not just read about passing.</p>
-    <a href="https://dirtschool.gumroad.com/l/iuoe-study-guide" class="btn">Get the Study Guide</a>
+    <p>Work through 70 practice questions, then try a separate 40-question test. The 48-page PDF includes answer keys and a seven-day study plan.</p>
+    <p><strong>BC and Yukon · Local 115.</strong> The math and reasoning practice can help US applicants, but the admission steps are Canadian. Check your own local’s requirements.</p>
+    <a href="https://dirtschool.gumroad.com/l/iuoe-study-guide" class="btn">Preview the Local 115 guide · CAD $9.99</a>
+    <p><a href="/practice-tests/iuoe-practice-test">Try the free test</a> · <a href="/practice-tests/iuoe-practice-test?edition=alberta">Alberta Local 955 practice</a></p>
   </div>
 </div>
 <!-- FREE CRAM SHEET DOWNLOAD: wording/link/style live in /assets/cram-sheet-cta.js -->
@@ -214,6 +216,8 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
 document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
     link.addEventListener('click', function(e) {
         gtag('event', 'gumroad_click', {
+          placement: 'article',
+          guide_id: this.pathname.split('/').pop() || 'store',
             'event_category': 'engagement',
             'event_label': this.href,
             'page_title': document.title,

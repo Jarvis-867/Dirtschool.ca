@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cut or Fill? • Dirt School</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cut or Fill? • Dirt School</title><meta name="description" content="Compare ground and design elevations in six free cut or fill problems.">
+<link rel="canonical" href="https://dirtschool.ca/cut-or-fill">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script>
 <style>
 @font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}.grid{display:grid;grid-template-columns:minmax(0,1.86fr) minmax(330px,1fr);background:white;border-radius:10px;overflow:hidden;box-shadow:0 3px 14px #28271813}.field{background:#28302d;color:white;display:flex;flex-direction:column;min-width:0}.strip{padding:14px 20px;font-size:16px}.strip b{color:#ffac50}.key{display:flex;align-items:center;gap:8px}.key:before{content:"";width:28px;border-top:3px dashed #72ffe1}#scene{display:block;width:100%;background:#a4d5df;flex:auto;min-height:0}.readings{display:flex;background:#202723;padding:17px 0;flex-wrap:wrap}.reading{padding:0 5%;flex:1;border-right:1px solid #ffffff30}.reading:last-child{border:none}.reading span{color:#c5cec6;display:block;font-size:16px}.reading b{font:32px H;white-space:nowrap}form{padding:25px;display:flex;flex-direction:column;gap:15px}#task{font-size:18px}.choices{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:6px}button[aria-pressed=true]{background:#222c26;color:white;border-color:#222c26}.choices button{font:22px H;min-height:56px}label{font-size:16px;font-weight:700}.entry{display:flex;align-items:center;border:1px solid #949c96;border-radius:5px;margin-top:5px;padding-right:14px}.entry input{border:none;width:100%;padding:10px 12px;font-size:22px;font-weight:bold;background:none}.entry:has(:disabled){background:#eee}#submit{background:#ff932e;border:0;width:100%;font-size:20px;min-height:52px}#submit:hover{background:#ffab50}#feedback{font-size:16px;background:#fff1dd;padding:12px;border-left:4px solid #d87915}#feedback:empty{display:none}#feedback.good{background:#e6f5eb;border-color:#16704a}summary{font-size:16px;cursor:pointer;text-decoration:underline}details p{font-size:16px;margin-top:7px}.route{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:20px 0}.stop{padding:10px 4px;border-top:5px solid #c8cdc6;font-size:16px;font-weight:bold}.stop.current{border-color:#ef8017}.stop.done{border-color:#267652;color:#265e45}.bottom{font-size:15px;color:#515b54;padding-bottom:25px}.bottom button{background:none;border:none;text-decoration:underline;flex:none}#scene text{font-family:B,Arial;font-weight:700}.sky{fill:#fff;opacity:.75}
@@ -48,7 +56,11 @@
 <div class="choices" role="group" aria-label="Choose the work"><button type="button">↓ Cut</button><button type="button">↑ Fill</button><button type="button">On grade</button></div>
 <label>Depth in metres<div class="entry"><input id="depth" type="text" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="9"><b>m</b></div></label>
 <div id="feedback" role="status"></div><button id="submit">Check my answer</button><details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
-<div class="route" id="route"></div><div class="row bottom"><span id="save"></span><button id="restart">Start over</button></div></main>
+<div class="route" id="route"></div><div class="row bottom"><span id="save"></span><button id="restart">Start over</button></div><aside id="next-steps" hidden style="margin:18px 0;padding:20px;background:white;color:#18251f;border-left:5px solid #ed7817;line-height:1.55">
+<strong>Put it to work</strong>
+<p><a style="color:#125233;text-decoration:underline" href="/grade-stakes">Read eight grade stakes for free →</a></p>
+<p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
+<a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=cut-or-fill">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
 <script>
 const $=id=>document.getElementById(id), fmt=n=>(n/100).toFixed(2), buttons=[...document.querySelectorAll('.choices button')];
 const rounds=[
@@ -66,6 +78,23 @@ try{
  if(a&&Number.isInteger(a.n)&&a.n>=0&&a.n<=6&&Number.isInteger(a.first)&&a.first>=0&&a.first<=a.n&&typeof a.miss==='boolean')state=a;
  localStorage.setItem(key,JSON.stringify(state))
 }catch{available=false}
+
+let runStarted=false;
+function recordStep(correct){
+ const params={simulator_id:'cut-or-fill',challenge_number:state.n+1};
+ if(!runStarted){
+  gtag('event',state.n||state.miss?'simulator_resume':'simulator_start',params);
+  runStarted=true;
+ }
+ if(!correct&&!state.miss)gtag('event','simulator_retry',params);
+ if(correct&&state.n+1===6){
+  gtag('event','simulator_complete',{simulator_id:'cut-or-fill'});
+  document.getElementById('next-steps').hidden=false;
+ }
+}
+document.getElementById('field-guide').addEventListener('click',()=>gtag('event','gumroad_click',{
+ guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'cut-or-fill',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
+}));
 function save(){
  if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
  $('save').textContent=(available?'Progress saved in this browser. ':'Storage blocked. Progress lasts for this visit. ')+'Side view at one point. Vertical differences exaggerated.'
@@ -116,6 +145,8 @@ function select(i){
 }
 buttons.forEach((b,i)=>b.onclick=()=>select(i))
 function load(){
+ document.getElementById("next-steps").hidden=state.n!==6;
+ if(!state.n&&!state.miss)runStarted=false;
  cancelAnimationFrame(frame);save();solved=false;
  const i=Math.min(state.n,5),r=rounds[i],done=state.n===6;
  $('site').textContent=done?'On grade':'Station 0'+(i+1);
@@ -147,12 +178,12 @@ $('panel').onsubmit=e=>{
  const n=Math.round(Number(raw)*100);
  if(choice!==2&&!n)return message('For zero depth, choose On grade.');
  if(choice!==correct||n!==Math.abs(delta)){
-   state.miss=true;save();
+   recordStep(false);state.miss=true;save();
    if(choice!==correct)return message('Check the direction. High ground needs a cut, low ground needs fill. Matching elevations need neither.');
    const after=delta+(choice===0?-n:n);
    return message('Right direction. That would leave this point '+fmt(Math.abs(after))+' m too '+(after>0?'high.':'low.')+' Try the depth again.')
  }
- solved=true;if(!state.miss)state.first++;state.n++;state.miss=false;save();
+ solved=true;if(!state.miss)state.first++;recordStep(true);state.n++;state.miss=false;save();
  buttons.forEach(b=>b.disabled=true);$('depth').disabled=true;$('hint').open=false;
  message('Right. '+r[6],true);$('submit').textContent=state.n===6?'See results →':'Next challenge →';
  readings(r,true);$('site').textContent='On grade';animate();

@@ -71,7 +71,15 @@
   }
 
   // -------- Test screen --------
+  function recordTest(name) {
+    if(typeof window.gtag==='function')window.gtag('event',name,{
+      test_id:location.pathname.split('/').pop().replace(/\.html$/,''),
+      question_count:config.questions.length,
+      answered_count:Object.keys(state.answers).length
+    });
+  }
   function startTest() {
+    recordTest('practice_test_start');
     state.startTime = Date.now();
     // Assign balanced slots once per attempt. Keep the question order for review.
     const slots = shuffleArray(Array.from({length: config.questions.length}, (_, i) => i % 4));
@@ -171,6 +179,7 @@
 
   // -------- Results screen --------
   function submitTest() {
+    recordTest(Object.keys(state.answers).length===config.questions.length?'practice_test_complete':'practice_test_partial');
     if (state.timerInterval) clearInterval(state.timerInterval);
 
     let correct = 0;
@@ -240,6 +249,9 @@
     const original = guideLink.pathname.split('/').pop();
     const isAB = new URLSearchParams(location.search).get('edition') === 'alberta';
     if (albertaEditions[original]) {
+      if(original==='iuoe-study-guide'){
+        guideLink.previousElementSibling.textContent='Review the questions you missed. This is a Canadian guide. US applicants can use the math and reasoning practice, but should check admission rules with their own local.';
+      }
       if (isAB) guideLink.pathname = '/l/' + albertaEditions[original];
       guideLink.textContent = 'Get the ' + (isAB ? 'Alberta' : original === 'class-pretrip' ? 'BC' : 'BC / Yukon') + ' guide · CAD $9.99';
     }

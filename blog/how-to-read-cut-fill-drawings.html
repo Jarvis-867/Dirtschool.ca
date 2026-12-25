@@ -154,10 +154,11 @@
 
   <p>If you're studying for your IUOE aptitude test or Red Seal, drawing comprehension and grade calculations show up on both. Work through some practice problems before your test. <a href="/blog/iuoe-aptitude-test-practice.html">Start with our free practice questions.</a></p>
 
+  <p><strong>Your turn.</strong> <a href="/cut-or-fill">Solve six cut or fill problems in the free simulator →</a> No signup needed.</p>
   <div class="cta-box">
-    <h3>Get Your IUOE Ticket</h3>
-    <p>Reading drawings, grade calculations, machine selection — it all shows up on the aptitude test. Our study guide covers the math and mechanical sections with real construction examples.</p>
-    <a href="https://dirtschool.ca" class="btn">Study for Your Ticket</a>
+    <h3>Ready to read a plan on your own?</h3>
+    <p>Print the practice plan and try 11 questions before you check the worked answers. The guide covers metric drawings and US plans in feet and tenths.</p>
+    <a class="btn" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan">Preview the 24-page Site Plan guide · US$9.99</a>
   </div>
 </div>
 
@@ -228,6 +229,8 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
 document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
     link.addEventListener('click', function(e) {
         gtag('event', 'gumroad_click', {
+          placement: 'article',
+          guide_id: this.pathname.split('/').pop() || 'store',
             'event_category': 'engagement',
             'event_label': this.href,
             'page_title': document.title,

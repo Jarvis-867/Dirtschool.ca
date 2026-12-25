@@ -117,7 +117,10 @@
    }
    hero.textContent=started&&target?'Continue learning ↓':'New here? Start here ↓';
  }
+ const visited=new Set();
+ function track(name,info){if(typeof window.gtag==='function')window.gtag('event',name,info)}
  function show(i,remember){
+   if(remember&&!visited.has(i)){visited.add(i);track('learning_path_start',{path_id:cards[i].id})}
    cards.forEach((c,n)=>c.hidden=n!==i);
    links.forEach((a,n)=>n===i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
    if(remember){last=i;started=true;save()}
@@ -134,6 +137,7 @@
    if(!started||!target||e.ctrlKey||e.metaKey)return;
    e.preventDefault();
    const {i,row}=target;
+   track('return_to_learning',{path_id:cards[i].id});
    show(i,true);
    try{history.pushState(null,'','#'+cards[i].id)}catch{}
    row.querySelector('a,button').focus({preventScroll:true});
@@ -153,7 +157,10 @@
  root.addEventListener('change',e=>{
    if(!e.target.matches('li input'))return;
    const row=e.target.closest('li');
-   if(e.target.checked)done.add(row.dataset.step);
+   if(e.target.checked){
+     if(!done.has(row.dataset.step))track('lesson_complete',{lesson_id:row.dataset.step,path_id:row.closest('article').id});
+     done.add(row.dataset.step);
+   }
    else done.delete(row.dataset.step);
    last=cards.indexOf(row.closest('article'));started=true;save();
  });
@@ -168,7 +175,10 @@
    box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
    const correct=btn.dataset.correct==='yes';
    box.querySelector('output').textContent=(correct?'You got it. ':'Take another look. ')+box.dataset.explain;
-   if(correct)done.add(box.dataset.step);
+   if(correct){
+     if(!done.has(box.dataset.step))track('lesson_complete',{lesson_id:box.dataset.step,path_id:box.closest('article').id});
+     done.add(box.dataset.step);
+   }
    last=cards.indexOf(box.closest('article'));started=true;save();
  });
  show(last,false);render();navigate();

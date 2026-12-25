@@ -44,9 +44,9 @@ if(root){
 }
 /* flip through the sample pages: the top sheet goes to the back */
 var P=document.querySelector('.pages');
-if(P)P.addEventListener('click',function(){P.appendChild(P.firstElementChild)});
+if(P)P.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','guide_preview',{guide_id:'site-plan-grading-plan',placement:'homepage'});P.appendChild(P.firstElementChild)});
 document.querySelectorAll('.vid').forEach(function(v){
   var im=v.querySelector('img');if(im){im.addEventListener('error',function(){im.className='bad'});if(im.complete&&!im.naturalWidth)im.className='bad'}
   v.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey)return;e.preventDefault();var d=document.createElement('div');d.className='vid';d.innerHTML='<iframe allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/'+v.dataset.id+'?autoplay=1"></iframe>';d.firstChild.title=v.querySelector('strong').textContent;d.appendChild(v.querySelector('strong'));v.replaceWith(d)})});
-document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(l){l.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','gumroad_click',{event_category:'engagement',event_label:l.href,page_title:document.title,page_path:location.pathname})})});
+document.querySelectorAll('a[href*="gumroad.com"]').forEach(function(l){l.addEventListener('click',function(){if(typeof gtag==='function')gtag('event','gumroad_click',{event_category:'engagement',guide_id:l.pathname.split("/").pop()||"store",placement:l.closest("#exam-picker")?"exam_picker":"homepage",event_label:l.href,page_title:document.title,page_path:location.pathname})})});
 })();

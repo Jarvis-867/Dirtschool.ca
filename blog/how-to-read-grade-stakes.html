@@ -137,6 +137,7 @@
 
   <blockquote>"Grade work separates operators from equipment movers. Anyone can push dirt. An operator knows what grade they're pushing it to and why."</blockquote>
 
+  <p><strong>Your turn.</strong> <a href="/grade-stakes">Read eight grade stakes in the free simulator →</a> No signup needed.</p>
   <div class="cta-box">
     <h3>Where did that cut number come from?</h3>
     <p>Find the existing and finished elevations at the same spot on a grading plan. Work out the cut or fill, then check your answer against the drawing.</p>
@@ -212,6 +213,8 @@ document.querySelectorAll('.page p, .page li, .page td').forEach(el => {
 document.querySelectorAll('a[href*="gumroad.com"]').forEach(link => {
     link.addEventListener('click', function(e) {
         gtag('event', 'gumroad_click', {
+          placement: 'article',
+          guide_id: this.pathname.split('/').pop() || 'store',
             'event_category': 'engagement',
             'event_label': this.href,
             'page_title': document.title,

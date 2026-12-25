@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Read the Stake • Dirt School</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Read the Stake • Dirt School</title><meta name="description" content="Practise reading eight grade stakes, from cut and fill to station and offset.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script>
 <style>
 @font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
@@ -40,7 +48,15 @@ label{font-size:16px;font-weight:bold}
 <div class="grid"><section class="field">
 <div class="row strip"><b id="site"></b><span id="mode"></span></div>
 <svg id="view" viewBox="0 0 660 420" role="img" aria-labelledby="desc">
-<title id="desc"></title><defs>
+<title id="desc"></title><meta name="description" content="Practise reading eight grade stakes, from cut and fill to station and offset.">
+<link rel="canonical" href="https://dirtschool.ca/grade-stakes">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79b9d1"/><stop offset=".63" stop-color="#ffe7b9"/></linearGradient>
 <linearGradient id="wood"><stop stop-color="#e6b574"/><stop offset=".13" stop-color="#ffdfa3"/><stop offset=".74" stop-color="#efc88c"/><stop offset="1" stop-color="#ffe4ae"/></linearGradient>
 <linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#ad7045"/><stop offset="1" stop-color="#664631"/></linearGradient>
@@ -81,7 +97,11 @@ label{font-size:16px;font-weight:bold}
 <label id="entry"><span id="label"></span><input type="text" id="answer" autocomplete="off" inputmode="decimal" maxlength="10"></label>
 <div id="options"></div><div role="status" id="feedback"></div><button id="check">Check my answer</button>
 <details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
-<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div></main>
+<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div><aside id="next-steps" hidden style="margin:18px 0;padding:20px;background:white;color:#18251f;border-left:5px solid #ed7817;line-height:1.55">
+<strong>Put it to work</strong>
+<p><a style="color:#125233;text-decoration:underline" href="/laser-level">Try the free laser level simulator →</a></p>
+<p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
+<a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=grade-stakes">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.stakes.v1';
 const rounds=[
@@ -96,6 +116,23 @@ const rounds=[
 ];
 let state={n:0,first:0,miss:false},available=true,solved=false,choice=-1,r;
 try{const a=JSON.parse(localStorage.getItem(key));if(a&&Number.isInteger(a.n)&&a.n>=0&&a.n<=8&&Number.isInteger(a.first)&&a.first>=0&&a.first<=a.n&&typeof a.miss==='boolean')state=a}catch{available=false}
+
+let runStarted=false;
+function recordStep(correct){
+ const params={simulator_id:'grade-stakes',challenge_number:state.n+1};
+ if(!runStarted){
+  gtag('event',state.n||state.miss?'simulator_resume':'simulator_start',params);
+  runStarted=true;
+ }
+ if(!correct&&!state.miss)gtag('event','simulator_retry',params);
+ if(correct&&state.n+1===8){
+  gtag('event','simulator_complete',{simulator_id:'grade-stakes'});
+  document.getElementById('next-steps').hidden=false;
+ }
+}
+document.getElementById('field-guide').addEventListener('click',()=>gtag('event','gumroad_click',{
+ guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'grade-stakes',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
+}));
 function save(){
  if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
  $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Practice drawings only. Check the job legend and survey reference.'
@@ -126,6 +163,8 @@ $('marker').onpointermove=e=>{
  slide.value=r[5]==='offset'?(p.x-440-dragOffset)/.25:(240-p.y+dragOffset)/1.7;update()
 };
 function load(){
+ document.getElementById("next-steps").hidden=state.n!==8;
+ if(!state.n&&!state.miss)runStarted=false;
  save();solved=false;choice=-1;msg('');$('hint').open=false;
  const end=state.n===8;r=rounds[Math.min(7,state.n)];
  const plan=r[5]==='offset',move=plan||r[5]==='height',pick=r[5]==='choice';
@@ -169,13 +208,13 @@ $('panel').onsubmit=e=>{
   n=Math.round(Number(raw)*100)
  }
  if(n!==r[6]){
-  state.miss=true;save();
+  recordStep(false);state.miss=true;save();
   if(r[5]==='choice')return msg(r[7]);
   if(r[5]==='offset')return msg(n<0?'That’s on the left. Check RT.':'Move '+fmt(Math.abs(n-r[6]))+' m '+(n<r[6]?'right.':'left.'));
   if(r[5]==='height')return msg('Your line is '+fmt(Math.abs(n-r[6]))+' m too '+(n>r[6]?'high.':'low.')+' Try again.');
   return msg('That’s '+(n>r[6]?'too high. ':'too low. ')+r[7])
  }
- solved=true;if(!state.miss)state.first++;state.n++;state.miss=false;save();
+ solved=true;if(!state.miss)state.first++;recordStep(true);state.n++;state.miss=false;save();
  for(const x of document.querySelectorAll('.controls button,input,#options button'))x.disabled=true;
  $('hint').open=false;msg('Right. '+r[8],true);$('check').textContent=state.n===8?'See results →':'Next stake →'
 };

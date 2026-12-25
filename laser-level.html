@@ -1,4 +1,12 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laser Level • Dirt School</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laser Level • Dirt School</title><meta name="description" content="Practise setting up a benchmark and reading a grade rod in eight laser level challenges.">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script>
 <style>
 @font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
 *{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
@@ -56,7 +64,15 @@ label{font-size:16px;font-weight:bold}
 <div class="grid"><section class="field">
 <div class="row strip"><b id="site"></b><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
 <svg id="view" viewBox="0 0 660 420" role="img" aria-labelledby="desc">
-<title id="desc"></title><defs>
+<title id="desc"></title><meta name="description" content="Practise setting up a benchmark and reading a grade rod in eight laser level challenges.">
+<link rel="canonical" href="https://dirtschool.ca/laser-level">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script><defs>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79b9d1"/><stop offset=".63" stop-color="#ffe7b9"/></linearGradient>
 <linearGradient id="wood"><stop stop-color="#e6b574"/><stop offset=".13" stop-color="#ffdfa3"/><stop offset=".74" stop-color="#efc88c"/><stop offset="1" stop-color="#ffe4ae"/></linearGradient>
 <linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#ad7045"/><stop offset="1" stop-color="#664631"/></linearGradient>
@@ -108,7 +124,11 @@ label{font-size:16px;font-weight:bold}
 <div id="feedback" role="status"></div><button id="check">Check my answer</button>
 <details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
 <section id="ledger"><div class="cap" id="book">Field book</div><div id="records" class="ledger"></div></section>
-<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div></main>
+<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div><aside id="next-steps" hidden style="margin:18px 0;padding:20px;background:white;color:#18251f;border-left:5px solid #ed7817;line-height:1.55">
+<strong>Put it to work</strong>
+<p><a style="color:#125233;text-decoration:underline" href="/blog/how-to-read-cut-fill-drawings">Read a cut and fill drawing →</a></p>
+<p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
+<a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=laser-level">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
 <script>
 const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.laser.v1';
 const pts=['BM','A','B','C'],x=[266,377,488,599],ground=[10000,10024,9982,10006],foot=ground.map(z=>308+(10000-z)*1.2);
@@ -124,6 +144,23 @@ const rounds=[
 ];
 let state={n:0,first:0,miss:false,pos:0,cm:112},available=true,solved=false,r,choice=-1,plane,shots=[],audio,sound=false;
 try{const a=JSON.parse(localStorage.getItem(key));if(a&&[a.n,a.first,a.pos,a.cm].every(Number.isInteger)&&a.n>=0&&a.n<=8&&a.first>=0&&a.first<=a.n&&a.pos>=0&&a.pos<4&&a.cm>=90&&a.cm<=200&&typeof a.miss==='boolean')state=a}catch{available=false}
+
+let runStarted=false;
+function recordStep(correct){
+ const params={simulator_id:'laser-level',challenge_number:state.n+1};
+ if(!runStarted){
+  gtag('event',state.n||state.miss?'simulator_resume':'simulator_start',params);
+  runStarted=true;
+ }
+ if(!correct&&!state.miss)gtag('event','simulator_retry',params);
+ if(correct&&state.n+1===8){
+  gtag('event','simulator_complete',{simulator_id:'laser-level'});
+  document.getElementById('next-steps').hidden=false;
+ }
+}
+document.getElementById('field-guide').addEventListener('click',()=>gtag('event','gumroad_click',{
+ guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'laser-level',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
+}));
 function save(){
  if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
  $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Metric practice model. Beam shown for training. Receiver symbols vary by model.'
@@ -196,6 +233,8 @@ const actions=[...$('actions').children];
 actions.forEach((b,i)=>b.onclick=()=>{choice=i;actions.forEach((a,j)=>a.setAttribute('aria-pressed',i===j));msg('')});
 function lock(v){for(const el of document.querySelectorAll('#stations button,.controls button,input,#actions button'))el.disabled=v}
 function load(){
+ document.getElementById("next-steps").hidden=state.n!==8;
+ if(!state.n&&!state.miss)runStarted=false;
  const end=state.n===8;r=rounds[Math.min(state.n,7)];solved=false;choice=-1;msg('');
  plane=state.n>=7?10162:10150;
  const shift=(10150-plane)*1.2;
@@ -228,12 +267,12 @@ $('panel').onsubmit=e=>{
   if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw))return msg('Enter metres with up to two decimal places.');
   const n=Math.round(Number(raw)*100);
   if(n!==r[4]||(r.length===8&&choice!==r[7])){
-   state.miss=true;save();
+   recordStep(false);state.miss=true;save();
    return msg(r.length===8&&choice!==r[7]?'Check your direction. Compare existing ground with design.':(n<r[4]?'Too low. ':'Too high. ')+r[5])
   }
  }
  if(!state.miss)state.first++;
- state.miss=false;state.n++;solved=true;save();lock(true);$('hint').open=false;
+ state.miss=false;recordStep(true);state.n++;solved=true;save();lock(true);$('hint').open=false;
  msg('Right. '+r[6],true);$('check').textContent=state.n===8?'See results →':'Next check →'
 };
 load()
