@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69K981KFVB"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());
+gtag('config','G-69K981KFVB');
+</script>
+<script>
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');
+ if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(!/^(dirtschool[.])?gumroad[.]com$/.test(u.hostname)||!u.pathname.startsWith('/l/'))return;
+ gtag('event','gumroad_click',{guide_id:u.pathname.split('/')[2],placement:'resource_link',page_path:location.pathname,link_url:u.origin+u.pathname});
+});
+</script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free Toolbox Talk Template — Blank | Dirt School</title>

@@ -49,5 +49,14 @@
 <div><h2>Free stuff</h2><ul><li><a href="/blog/free-cheat-sheets">Cheat sheets</a></li><li><a href="/blog/free-templates">Templates</a></li><li><a href="/free-cram-sheet.pdf">IUOE cram sheet</a></li><li><a href="/free-pretrip-checklist">Pre-trip checklist</a></li><li><a href="https://dirtcalculator.ca">Calculators</a></li></ul></div>
 <div><h2>Read</h2><ul><li><a href="/blog/">All articles</a></li><li><a href="/encyclopedia/">Encyclopedia</a></li><li><a href="/glossary/">Glossary</a></li></ul></div>
 <div><h2>More</h2><ul><li><a href="/#products">Study guides</a></li><li><a href="https://dirtschool.gumroad.com">Gumroad store</a></li><li><a href="https://www.youtube.com/@Dirt_School">YouTube</a></li></ul></div></div></footer>
+<script>
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');
+ if(!a)return;
+ const u=new URL(a.href,location.href);
+ if(!/^(dirtschool[.])?gumroad[.]com$/.test(u.hostname)||!u.pathname.startsWith('/l/'))return;
+ gtag('event','gumroad_click',{guide_id:u.pathname.split('/')[2],placement:'resource_link',page_path:location.pathname,link_url:u.origin+u.pathname});
+});
+</script>
 </body>
 </html>
