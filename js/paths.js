@@ -71,6 +71,21 @@
  stakeProgress();
  window.addEventListener('pageshow',stakeProgress);
  window.addEventListener('storage',stakeProgress);
+ const laser=document.createElement('a');
+ laser.href='/laser-level';
+ laser.className='btn';
+ laser.style.marginBlock='10px';
+ stakes.after(document.createElement('br'),laser);
+ function laserProgress(){
+   laser.textContent='Try the laser level simulator →';
+   try{
+     const n=JSON.parse(localStorage.getItem('dirtschool.laser.v1'))?.n;
+     if(n>0)laser.textContent=n===8?'✓ Laser level • 8/8 complete':'Resume laser level • '+n+'/8 complete →';
+   }catch{}
+ }
+ laserProgress();
+ window.addEventListener('pageshow',laserProgress);
+ window.addEventListener('storage',laserProgress);
  function next(){
    for(let offset=0;offset<cards.length;offset++){
      const i=(last+offset)%cards.length;

@@ -1,0 +1,240 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laser Level • Dirt School</title>
+<style>
+@font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;box-shadow:0 5px 20px #35281116;background:#fff;border-radius:10px;overflow:hidden}
+.field{background:#242c28;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.strip{padding:12px 18px;font-size:16px}.strip b{color:#ffb34e}
+#view{display:block;flex:none;aspect-ratio:660/420;width:100%;height:auto;margin:auto}
+#crew{padding:16px 20px;font-size:17px;background:#202723;min-height:85px}
+#crew b{color:#ffc067}
+form{padding:clamp(18px,2.3vw,32px);display:flex;flex-direction:column;gap:15px;justify-content:center}
+#check{background:#ff9226;border:none;font-size:20px;min-height:50px;width:100%}
+#check:hover{background:#ffad5c}
+#options{display:grid;gap:7px}
+#options button{text-align:left;padding:9px 14px}
+button[aria-pressed=true]{background:#23443e;color:white}
+button:disabled{cursor:default}
+#feedback{padding:12px;font-size:16px;background:#fff0da;border-left:4px solid #e68920}
+#feedback:empty,[hidden]{display:none!important}
+#feedback.good{background:#e2f2e7;border-color:#207350}
+summary{cursor:pointer;text-decoration:underline;font-size:16px}
+details p{padding-top:6px;font-size:16px}
+.controls{padding:14px;background:#f2f3ef;border-radius:6px}
+.controls button{width:48px;font-size:25px}
+output{font:bold 25px H;text-align:center}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:#1a635c;cursor:grab;min-height:34px}
+input[type=text]{width:100%;display:block;border:1px solid #919990;border-radius:5px;padding:11px;margin-top:6px;font-weight:bold;font-size:21px}
+label{font-size:16px;font-weight:bold}
+.route{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
+.route div{font-size:16px;font-weight:bold;padding:8px 0;border-top:5px solid #c7cdc5}
+.route .on{border-color:#f5821b}.route .done{border-color:#207350;color:#216847}
+.bottom{font-size:15px;padding-bottom:18px;color:#505853}.bottom button{background:none;border:none;text-decoration:underline;flex:none}
+#view text{font-family:B,sans-serif;font-weight:bold}
+#marker{cursor:ns-resize;touch-action:none}
+#view.plan #marker{cursor:ew-resize}
+@media(max-width:850px){.grid{display:block}.wrap{width:min(96%,590px)}header .wrap{height:50px}.brand{font-size:24px}.brand img{width:30px}header a{font-size:14px}.intro{padding:10px 3px}.intro h1{font-size:38px}.score{font-size:15px}.score small{font-size:13px}.cap{font-size:12px}.strip{padding:6px 10px;font-size:14px}#crew{min-height:0;padding:10px 12px;font-size:16px}form{gap:10px;padding:14px}h2{font-size:28px}#task{font-size:17px}.controls{padding:9px}.route{grid-template-columns:repeat(4,1fr);gap:4px}.route div{font-size:14px}}
+
+#rod{touch-action:none;cursor:ew-resize}#receiver{touch-action:none;cursor:ns-resize}
+#view{user-select:none}.field{justify-content:start}.strip{background:#202723}.strip button{font-size:15px;min-height:36px;padding:5px 12px;background:#39453f;color:white;border-color:#68726c}
+#view{margin:0}#crew{min-height:0;padding:12px 18px;font-size:16px;flex:1}
+#stations,.ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#stations{padding:12px;background:#242c28}#stations button{background:#3a4540;border:1px solid #707d75;color:white;font-size:16px;min-height:44px}
+#stations [aria-pressed=true]{background:#ffaf46;color:#181c18;border-color:#ffaf46}
+#stations button:hover{border-color:white}
+#panel{gap:12px}#read{padding:10px 14px;border-radius:5px;background:#e2edea;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+#read b{font:25px H}#read span{font-size:16px;font-weight:bold}#read.lock{background:#cef0cd;color:#154f2d}
+.controls{padding:10px 14px}.controls small{display:block;text-align:center;font-size:15px}
+#ledger{padding:16px 0 0}.ledger>div{background:white;border-bottom:2px solid #d5d7ce;padding:10px;font-size:16px}.ledger strong{display:block;font:24px H}
+#actions{display:flex;gap:6px}#actions button{flex:1}
+#sweep{animation:spin 1.4s linear infinite}@keyframes spin{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@media(prefers-reduced-motion:reduce){#sweep{animation:none}}
+@media(max-width:850px){#stations{padding:7px}#stations button{font-size:14px;padding:3px}#crew{padding:8px 10px;font-size:15px}#panel{gap:9px}.ledger{grid-template-columns:1fr 1fr}.controls{padding:8px}.strip button{min-height:34px}}
+</style>
+<header><div class="wrap"><div class="brand"><img src="/img/excavator-small.webp" alt=""><span>Dirt<span>School</span></span></div><a href="/#learn-grade">← Grading lessons</a></div></header>
+<main class="wrap"><div class="row intro"><div><div class="cap">Operator practice</div><h1>Laser Level</h1></div><div id="score" class="score"></div></div>
+<div class="grid"><section class="field">
+<div class="row strip"><b id="site"></b><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
+<svg id="view" viewBox="0 0 660 420" role="img" aria-labelledby="desc">
+<title id="desc"></title><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79b9d1"/><stop offset=".63" stop-color="#ffe7b9"/></linearGradient>
+<linearGradient id="wood"><stop stop-color="#e6b574"/><stop offset=".13" stop-color="#ffdfa3"/><stop offset=".74" stop-color="#efc88c"/><stop offset="1" stop-color="#ffe4ae"/></linearGradient>
+<linearGradient id="dirt" x2="0" y2="1"><stop stop-color="#ad7045"/><stop offset="1" stop-color="#664631"/></linearGradient>
+<pattern id="grain" width="104" height="160" patternUnits="userSpaceOnUse"><path d="M9 -4Q18 70 9 170M22 -5Q14 100 22 164M67 -5Q77 22 67 80T67 162M85 0Q80 70 85 162M40 0V80M50 40L45 122" stroke="#aa6428" stroke-width="1.2" opacity=".28" fill="none"/><ellipse cx="70" cy="49" rx="3" ry="10" fill="#9a5b27" opacity=".24"/></pattern>
+<pattern id="rocks" width="81" height="43" patternUnits="userSpaceOnUse"><path d="M13 14l14 -4 5 7 -14 3ZM58 28l11 -1 4 4 -9 3Z" fill="#42281a" opacity=".32"/><path d="M0 33l10 -2M42 7l7 -2" stroke="#e6b377" stroke-width="3"/></pattern>
+<pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path fill="none" stroke="#bbd2ce" stroke-width="1.5" d="M0 24V0H24"/></pattern>
+<g id="fir"><path d="M0 0L-12 0 -6 -16 -10 -16 -4 -28 -7 -28 0 -49 7 -28 4 -28 10 -16 6 -16 12 0Z"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H660V420H0Z"/><circle cx="285" cy="74" r="36" fill="#fff0c5"/>
+<path d="M0 118L80 58 169 109 207 78 299 137 391 63 437 103 543 35 660 128V281H0" fill="#809ea0"/>
+<path d="M466 84L543 35 610 88 546 59 519 82 529 60Z" fill="#f2ead9"/>
+<path fill="#537873" d="M0 165L175 126 300 173 432 117 580 144 660 96V296H0"/>
+<g id="forest"/><path fill="#9b905c" d="M0 213L195 189 318 221 546 178 660 202V300H0"/>
+
+<path fill="#ceb17e" d="M0 295L280 197H340L660 275V388H0"/>
+<path id="soil" fill="url(#dirt)" stroke="#654025" stroke-width="6"/>
+<path fill="url(#rocks)" id="stone"/>
+<g stroke="#292c27" stroke-linejoin="round">
+<path d="M110 178L105 280M93 181L35 316M127 181L185 316" stroke-width="14"/>
+<path d="M110 178L105 273M93 181L37 309M127 181L183 309" stroke="#cdd3ca" stroke-width="8"/>
+<path d="M92 187L55 269M128 187L165 269M110 188V236" stroke-width="15"/>
+<path d="M92 187L55 269M128 187L165 269M110 188V236" stroke="#ffae28" stroke-width="10"/>
+<path d="M48 260l16 7M155 267l16 -7" stroke-width="9"/>
+<path d="M110 184V149" stroke="#282a26" stroke-width="22"/><g id="unit"><rect x="72" y="172" width="76" height="17" rx="4" fill="#363f39"/>
+<rect x="78" y="136" width="64" height="39" rx="5" fill="#ffc542" stroke-width="3"/>
+<rect x="88" y="146" width="44" height="19" rx="3" fill="#242d28"/>
+<circle cx="100" cy="155" r="4" fill="#81ffae"/><circle cx="116" cy="155" r="4" fill="#e2e4d2"/>
+<rect x="85" y="109" width="50" height="28" rx="5" fill="#264049" stroke-width="3"/>
+<path d="M86 110H134" stroke="#ffb820" stroke-width="9"/>
+</g></g>
+<g id="beam"><path d="M110 128H660" stroke="#bc3022" stroke-width="6"/><path d="M110 128H660" stroke="#ffe6bc" stroke-width="2"/><circle cx="110" cy="128" r="6" id="sweep" fill="#ff6a39"/></g>
+<g id="pins"></g><g id="rod"><rect x="-13" y="-264" width="26" height="264" fill="#fffdf0" stroke="#242826" stroke-width="3"/><g id="marks"></g><path d="M-16 -3H16" stroke="#202a24" stroke-width="6"/>
+<rect x="-29" y="-265" width="58" height="265" fill="transparent"/>
+<g id="receiver">
+<rect x="-44" y="-36" width="88" height="72" rx="9" fill="#2c342f" stroke="#161e1b" stroke-width="3"/>
+<rect x="-39" y="-31" width="78" height="62" rx="6" fill="#ffb024"/>
+<rect x="-33" y="-24" width="16" height="48" rx="3" fill="#383632"/>
+<rect x="-12" y="-23" width="44" height="46" rx="3" fill="#edf5db" id="lcd"/>
+<path stroke="#fff" stroke-width="3" d="M-46 0H-16M33 0H46"/>
+<path id="arrow" fill="#193731" transform="translate(10 0)"/>
+</g></g></svg>
+<div id="stations" role="group" aria-label="Move grade rod"></div>
+<div id="crew"></div></section>
+<form id="panel"><div id="level" class="cap"></div><h2 id="title"></h2><p id="task"></p>
+<div id="read" aria-live="polite"><b id="reading"></b><span id="signal"></span></div>
+<div class="controls" id="controls"><div class="row"><button type="button" id="minus" aria-label="Lower receiver one centimetre">−</button><label for="slide">Receiver height</label><button type="button" id="plus" aria-label="Raise receiver one centimetre">+</button></div><input id="slide" type="range" min="90" max="200" step="1"><small>Drag the receiver or use ± for 1 cm steps.</small></div>
+<div id="actions" hidden><button type="button">Cut</button><button type="button">Fill</button></div>
+<label id="entry"><span id="label"></span><input type="text" id="answer" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="8"></label>
+<div id="feedback" role="status"></div><button id="check">Check my answer</button>
+<details id="hint"><summary>Give me a hint</summary><p id="tip"></p></details></form></div>
+<section id="ledger"><div class="cap" id="book">Field book</div><div id="records" class="ledger"></div></section>
+<div class="route" id="route"></div><div class="row bottom"><span id="saved"></span><button id="reset">Start over</button></div></main>
+<script>
+const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.laser.v1';
+const pts=['BM','A','B','C'],x=[266,377,488,599],ground=[10000,10024,9982,10006],foot=ground.map(z=>308+(10000-z)*1.2);
+const rounds=[
+['Beam','Find the beam',0,'The rod is on the benchmark (BM). Slide the receiver up until its centre matches the beam. Then record the reading.',null,'Follow the arrow on this receiver. The reading is the distance from the rod foot to the receiver centre.','The beam is 1.50 m above the benchmark. That’s your first rod reading.'],
+['Plane','Set your reference',0,'The benchmark elevation is 100.00 m. What is the elevation of the laser plane?',10150,'Add the centred rod reading to the known benchmark elevation.','100.00 + 1.50 = 101.50 m. This elevation stays fixed until the laser moves.'],
+['Ground','Take a shot at A',1,'Move the rod to A, centre the receiver and calculate the ground elevation there.',10024,'Subtract the rod reading from the laser plane elevation.','101.50 − 1.26 = 100.24 m. The smaller reading at A means higher ground.'],
+['Cut','Bring A to grade',1,'Design at A is 100.10 m. Choose the work and enter the depth in metres.',14,'Compare ground at A with 100.10 m. High ground needs a cut.','100.24 − 100.10 = 0.14 m. Cut 14 cm.',0],
+['Fill','Check point B',2,'Move the rod to B. Design here is 100.00 m. Centre the receiver, then choose the work and depth.',18,'Find ground first. Laser elevation minus the reading gives the ground elevation.','101.50 − 1.68 = 99.82 m. Bring it up 0.18 m to reach 100.00 m.',1],
+['Fall','Compare A and B',-1,'Use your field book. How much lower is the ground at B than at A? Enter the vertical difference in metres.',42,'With a fixed beam, the difference in rod readings is the height difference.','1.68 − 1.26 = 0.42 m. B is 42 cm lower than A.'],
+['Slope','Check the road at C',3,'Design rises 2% over a 10 m horizontal run from 100.00 m. Take a shot at C at the far end. What work is needed?',14,'Find the rise with 10 × 0.02. Find the existing ground at C separately.','Design is 100.20 m. Ground is 101.50 − 1.44 = 100.06 m. Fill 0.14 m.',1],
+['Recheck','The tripod moved',0,'The laser has been moved and levelled again. Return to BM at 100.00 m. Find the new laser plane elevation.',10162,'The old plane no longer applies. Centre the receiver on BM and add the new reading to 100.00 m.','100.00 + 1.62 = 101.62 m. Re-establish the reference after moving the laser.']
+];
+let state={n:0,first:0,miss:false,pos:0,cm:112},available=true,solved=false,r,choice=-1,plane,shots=[],audio,sound=false;
+try{const a=JSON.parse(localStorage.getItem(key));if(a&&[a.n,a.first,a.pos,a.cm].every(Number.isInteger)&&a.n>=0&&a.n<=8&&a.first>=0&&a.first<=a.n&&a.pos>=0&&a.pos<4&&a.cm>=90&&a.cm<=200&&typeof a.miss==='boolean')state=a}catch{available=false}
+function save(){
+ if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Metric practice model. Beam shown for training. Receiver symbols vary by model.'
+ $('score').innerHTML=state.n+' of 8 complete<small>'+state.first+' right first try</small>';
+ $('route').innerHTML=rounds.map((v,i)=>'<div class="'+(i<state.n?'done':i===state.n?'on':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+v[0]+'</div>').join('');
+ $('records').innerHTML=pts.map((p,i)=>'<div>'+p+' · Rod<strong>'+([1,3,5,7][i]<=state.n?fmt(10150-ground[i])+' m':'—')+'</strong></div>').join('');
+ $('book').textContent='Field book • Setup 1'+(state.n>=2?' • Plane 101.50 m':'')+(state.n===8?'   /   Setup 2 • BM 1.62 m • Plane 101.62 m':'')
+}
+for(let i=0;i<58;i++)$('forest').innerHTML+='<use href="#fir" transform="translate('+i*12+' '+(203-14*Math.cos(i/4))+') scale('+(0.65+i*37%17/23)+')" fill="'+(i%3?'#405d52':'#304e48')+'"/>';
+const contour='M0 316H202 '+x.map((v,i)=>'L'+(v-23)+' '+foot[i]+'h46').join(' ')+' H660V423H0Z';
+$('soil').setAttribute('d',contour);$('stone').setAttribute('d',contour);
+for(let i=0;i<=43;i++)$('marks').innerHTML+='<path stroke="'+(i%4===0?'#ce3b21':'#282d26')+'" stroke-width="3" d="M-11 '+(-6*i)+'h'+(i%2?10:20)+'"/>';
+pts.forEach((p,i)=>{
+ const b=document.createElement('button');b.type='button';b.textContent=i?'Point '+p:'BM';b.onclick=()=>move(i);$('stations').append(b);
+ $('pins').innerHTML+='<g transform="translate('+x[i]+' '+foot[i]+')"><path stroke="#33251c" stroke-width="6" d="M-24 0H24"/><rect id="pin'+i+'" x="-30" y="16" width="60" height="40" rx="6"/><text id="pinText'+i+'" text-anchor="middle" y="45" font-size="25">'+p+'</text></g>'
+});
+const diff=()=>plane-ground[state.pos]-state.cm;
+function beep(){
+ if(!sound||document.hidden)return;
+ const osc=audio.createOscillator(),gain=audio.createGain(),t=audio.currentTime;
+ osc.frequency.value=diff()>0?640:diff()<0?390:950;osc.connect(gain);gain.connect(audio.destination);
+ gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.045,t+.008);gain.gain.linearRampToValueAtTime(0,t+(diff()?0.07:0.36));osc.start();osc.stop(t+.38)
+}
+$('sound').onclick=()=>{
+ try{audio??=new AudioContext();audio.resume();sound=!sound;$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound);beep()}catch{$('sound').textContent='No audio'}
+};
+function msg(t,good=false){$('feedback').className=good?'good':'';$('feedback').textContent=t}
+function draw(){
+ const i=state.pos,d=diff();
+ $('rod').setAttribute('transform','translate('+x[i]+' '+foot[i]+')');
+ $('receiver').setAttribute('transform','translate(0 '+(-state.cm*1.2)+')');
+ $('arrow').setAttribute('d',d?'M0 -18L16 1H7V17H-7V1H-16Z':'M-15 -5H15V5H-15Z');
+ $('arrow').setAttribute('transform','translate(10 0) rotate('+(d<0?180:0)+')');
+ $('lcd').setAttribute('fill',d?'#fff4ce':'#72ffa1');
+ $('reading').textContent=pts[i]+' · '+fmt(state.cm)+' m';
+ $('signal').textContent=d?(d>0?'↑ Raise receiver':'↓ Lower receiver'):'✓ Centred';
+ $('read').classList.toggle('lock',!d);
+ $('slide').value=state.cm;
+ $('slide').setAttribute('aria-valuetext',fmt(state.cm)+' metres');
+ $('site').textContent='Setup '+(plane===10150?1:2)+' · '+(i?'Point '+pts[i]:'Benchmark');
+ $('desc').textContent='Laser on a tripod. Rod on '+pts[i]+'. '+$('signal').textContent;
+ [...$('stations').children].forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);$('pin'+j).setAttribute('fill',i===j?'#ffaf46':'#242c28');$('pinText'+j).setAttribute('fill',i===j?'#171915':'white')})
+}
+function change(){
+ if(!solved)msg('');
+ draw();save();beep()
+}
+function move(i){if(state.pos===i)return;state.pos=i;change()}
+function adjust(n){const v=Math.max(90,Math.min(200,Math.round(n)));if(v===state.cm)return;state.cm=v;change()}
+$('slide').oninput=e=>adjust(+e.target.value);
+$('plus').onclick=()=>adjust(state.cm+1);$('minus').onclick=()=>adjust(state.cm-1);
+function pointer(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform($('view').getScreenCTM().inverse())}
+let drag;
+$('rod').onpointerdown=e=>{
+ if(solved||state.n===8)return;
+ const p=pointer(e);drag={receiver:$('receiver').contains(e.target),y:p.y,cm:state.cm};
+ $('rod').setPointerCapture(e.pointerId)
+};
+$('rod').onpointermove=e=>{
+ if(!drag||!$('rod').hasPointerCapture(e.pointerId))return;
+ const p=pointer(e);
+ if(drag.receiver){
+   const v=drag.cm+(drag.y-p.y)/1.2,target=plane-ground[state.pos];
+   adjust(Math.abs(v-target)<=2?target:v)
+ }
+ else move(x.reduce((j,v,i)=>Math.abs(p.x-v)<Math.abs(p.x-x[j])?i:j,0))
+};
+$('rod').onlostpointercapture=()=>drag=null;
+const actions=[...$('actions').children];
+actions.forEach((b,i)=>b.onclick=()=>{choice=i;actions.forEach((a,j)=>a.setAttribute('aria-pressed',i===j));msg('')});
+function lock(v){for(const el of document.querySelectorAll('#stations button,.controls button,input,#actions button'))el.disabled=v}
+function load(){
+ const end=state.n===8;r=rounds[Math.min(state.n,7)];solved=false;choice=-1;msg('');
+ plane=state.n>=7?10162:10150;
+ const shift=(10150-plane)*1.2;
+ $('beam').setAttribute('transform','translate(0 '+shift+')');
+ $('unit').setAttribute('transform','translate(0 '+shift+')');
+ $('level').textContent=end?'All eight complete':'Challenge 0'+(state.n+1)+' / 08';
+ $('title').textContent=end?'Grade checks complete':r[1];$('task').textContent=end?'You solved all eight checks, with '+state.first+' right on your first try. Both setups are in the field book.':r[3];
+ $('entry').hidden=end||r[4]===null;$('actions').hidden=end||r.length<8;
+ $('controls').hidden=end;
+ $('label').textContent=r.length===8?'Depth in metres':state.n===5?'Vertical difference in metres':'Elevation in metres';
+ $('answer').value='';actions.forEach(a=>a.setAttribute('aria-pressed','false'));
+ $('hint').open=false;$('hint').hidden=end;$('tip').textContent=r[5];
+ $('crew').innerHTML='<b>Survey notes · </b>'+(end?'New plane 101.62 m.':state.n>=7?'New setup. Use BM again. The readings below belong to setup 1.':state.n>=2?'Laser plane 101.50 m. Tap a point or drag the rod sideways. Read only when centred.':'Benchmark 100.00 m. Keep the rod upright. The arrow tells you which way to move the receiver.');
+ $('check').textContent=end?'Practise again':state.n===0?'Record reading':'Check my answer';
+ lock(end);draw();save()
+}
+function reset(){if(confirm('Restart all eight laser checks? Only laser progress will reset.')){state={n:0,first:0,miss:false,pos:0,cm:112};load();scrollTo(0,0)}}
+$('reset').onclick=reset;
+$('panel').onsubmit=e=>{
+ e.preventDefault();
+ if(solved){load();scrollTo(0,0);return}
+ if(state.n===8){reset();return}
+ if(r[2]>=0){
+  if(state.pos!==r[2])return msg('Move the rod to '+pts[r[2]]+' first.');
+  if(diff())return msg('Centre the receiver first. '+$('signal').textContent+'.');
+ }
+ if(r.length===8&&choice<0)return msg('Choose cut or fill.');
+ if(r[4]!==null){
+  const raw=$('answer').value.trim().replace(',','.');
+  if(!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(raw))return msg('Enter metres with up to two decimal places.');
+  const n=Math.round(Number(raw)*100);
+  if(n!==r[4]||(r.length===8&&choice!==r[7])){
+   state.miss=true;save();
+   return msg(r.length===8&&choice!==r[7]?'Check your direction. Compare existing ground with design.':(n<r[4]?'Too low. ':'Too high. ')+r[5])
+  }
+ }
+ if(!state.miss)state.first++;
+ state.miss=false;state.n++;solved=true;save();lock(true);$('hint').open=false;
+ msg('Right. '+r[6],true);$('check').textContent=state.n===8?'See results →':'Next check →'
+};
+load()
+</script></html>
