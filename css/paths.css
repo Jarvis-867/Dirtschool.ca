@@ -1,0 +1,30 @@
+
+@media(max-width:380px){.hero .w{grid-template-columns:minmax(0,1fr);padding-inline:14px}.hero .w>div{min-width:0}.hero .dgr .btn{padding:12px}.hero .pick{padding-inline:12px}.hero h1{font-size:40px}}
+#start-here{background:#f1f1ed;padding:clamp(30px,5vw,66px) 0;scroll-margin-top:64px}
+#start-here h2{font:700 clamp(36px,5vw,57px)/1 var(--head);margin:8px 0 12px}
+.lp-tag{font:700 14px var(--body);letter-spacing:2px;color:#904100;text-transform:uppercase}
+.lp-grid{display:grid;grid-template-columns:0.86fr 1.45fr;gap:30px;margin-top:28px;align-items:start}
+.lp-grid nav{display:grid;gap:6px}
+.lp-grid nav a{display:grid;grid-template-columns:34px auto;align-items:center;background:white;padding:16px;color:#242521;text-decoration:none;border-left:5px solid transparent}
+.lp-grid nav b{font:700 23px/1.1 var(--head)}
+.lp-grid nav small{display:block;font:400 16px/1.35 var(--body);margin-top:4px}
+.lp-grid nav i{font:700 18px var(--head);color:#a44700}
+.lp-grid nav a:hover{border-color:var(--orange)}
+.lp-grid nav a[aria-current]{background:#20211f;color:white;border-color:var(--orange)}
+.lp-grid nav a[aria-current] i{color:#ffac54}
+.lp-card{background:white;border-top:5px solid var(--orange);padding:clamp(16px,3vw,32px);scroll-margin-top:72px;margin-bottom:12px}
+.lp-card h3{font:700 34px/1.1 var(--head);margin:6px 0 12px}
+.lp-card p{line-height:1.45;margin:6px 0 14px}
+.lp-card ol{padding-left:24px}
+.lp-card li{padding:12px 0;border-top:1px solid #ddd}
+.lp-card li::marker{font-weight:bold}
+.lp-card li a{font-weight:700;display:inline-block;padding:4px 0}
+.lp-card li span{display:block;color:#50514c;line-height:1.4}
+.lp-check{background:#e7f0f4;padding:18px;margin:12px 0 18px}
+.lp-check button{display:block;font:600 17px var(--body);text-align:left;width:100%;background:white;border:1px solid #93aabb;margin:6px 0;padding:12px;cursor:pointer;color:#163e56}
+.lp-check button:hover{border-color:black}
+.lp-check button[aria-pressed=true]{color:white;background:#204f6a}
+.lp-check output{display:block;line-height:1.45;margin-top:10px}
+.lp-next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-weight:bold}
+#exam-picker{scroll-margin-top:75px}
+@media(max-width:760px){.lp-grid{grid-template-columns:1fr;gap:16px}.lp-grid nav a{padding:10px}.lp-grid nav small{display:none}.lp-grid nav b{font-size:20px}#start-here .w{padding:0 14px}}
