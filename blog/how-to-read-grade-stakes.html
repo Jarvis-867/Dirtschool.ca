@@ -27,11 +27,9 @@
     blockquote { border-left: 3px solid #e8a020; padding-left: 1.2rem; margin: 1.5rem 0; color: #aaa; font-style: italic; }
     .example-box { background: #0d1520; border: 1px solid #1a2a3a; border-left: 3px solid #4a90d9; border-radius: 8px; padding: 1.2rem 1.5rem; margin: 1.5rem 0; font-family: monospace; font-size: 0.95rem; color: #aaccee; }
     .example-box .label { font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #4a90d9; margin-bottom: 0.5rem; font-family: sans-serif; }
-    .colour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.5rem 0; }
-    .colour-card { background: #111; border: 1px solid #222; border-radius: 8px; padding: 0.8rem 1rem; text-align: center; }
-    .colour-card .swatch { width: 30px; height: 30px; border-radius: 50%; margin: 0 auto 0.5rem; }
-    .colour-card p { font-size: 0.82rem; color: #888; margin: 0; }
-    .colour-card strong { font-size: 0.9rem; display: block; margin-bottom: 0.2rem; }
+    .locate-warning { background: #17150f; border-left: 4px solid #e8a020; padding: 1.25rem; margin: 1.5rem 0; }
+    .locate-warning > strong, .locate-warning a { color: #ffc356; }
+    .locate-warning > strong { display: block; margin-bottom: 0.6rem; }
     .cta-box { background: #111; border: 1px solid #333; border-radius: 12px; padding: 2rem; margin-top: 3rem; text-align: center; }
     .cta-box h3 { font-size: 1.3rem; margin-bottom: 0.75rem; }
     .cta-box p { color: #aaa; margin-bottom: 1.2rem; }
@@ -39,7 +37,6 @@
     .btn:hover { background: #f5b030; }
     footer { border-top: 1px solid #1a1a1a; padding: 2rem; text-align: center; color: #444; font-size: 0.85rem; margin-top: 4rem; }
     footer span { color: #e8a020; }
-    @media (max-width: 560px) { .colour-grid { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
@@ -66,65 +63,43 @@
     <li><strong>The lath</strong> is the tall thin stake beside the hub, usually with flagging tape. It has the numbers written on it. This is what you read.</li>
   </ul>
 
-  <p>The lath is an offset stake — it is set back a specific distance from the hub so machines do not destroy it during work. The offset distance is usually marked on the lath (for example, "3m RT" meaning 3 metres right of the hub).</p>
+  <p>An offset stake sits back from the point you're working to so you can do the work without wiping out the stake. If the survey crew is measuring from centreline, "3 m RT" means 3 metres to the right of centreline. Ask the crew what they're measuring from.</p>
 
   <h2>Reading the Numbers — Cut and Fill</h2>
 
   <p>The most important information on any grade stake is whether you are cutting or filling, and how much.</p>
 
   <div class="example-box">
-    <div class="label">Example stake markings</div>
-    C 85<br>
-    ___<br>
+    <div class="label">Two separate stakes · metres</div>
+    C 0.85<br>
     F 1.20
   </div>
 
-  <p><strong>C = Cut.</strong> You need to remove material. The number is in centimetres. "C 85" means cut 85 centimetres — remove 85cm of material to reach design grade.</p>
+  <p><strong>Check the units before you move dirt.</strong> Stakes can be marked in metres, centimetres or feet. Ask the survey crew what they're using for cut, fill and offsets. All the examples here are in metres.</p>
 
-  <p><strong>F = Fill.</strong> You need to add material. "F 1.20" means fill 1.20 metres — you need to add 1.2 metres of material to reach design grade.</p>
+  <p><strong>C = Cut.</strong> On the first stake, "C 0.85" means remove 0.85 m of material to reach design grade.</p>
 
-  <p><strong>The numbers are in centimetres</strong> on most Canadian highway projects, not feet. This catches people who learned on projects that use feet. A stake reading "C 45" is 45 centimetres — not 45 feet, and not 4.5 metres. Forty-five centimetres. About the height of a milk crate. Know this before you start working.</p>
+  <p><strong>F = Fill.</strong> On the second stake, "F 1.20" means add 1.20 m of material to reach design grade.</p>
 
   <p>Sometimes you will see "G" which means the ground is already at grade — no cut or fill needed at that point. Rare but it happens.</p>
 
   <h2>Stake Colours</h2>
 
-  <p>The colour of the flagging on a stake indicates its purpose. Colours are not completely standardized across every contractor, but these are the most common conventions in western Canada:</p>
+  <p>Stake colours vary by job. Blue might mean cut on your last job. That doesn't tell you what it means here. Read the numbers, check the project legend and confirm the flagging with the survey crew.</p>
 
-  <div class="colour-grid">
-    <div class="colour-card">
-      <div class="swatch" style="background:#e84a4a;"></div>
-      <strong>Red/Orange</strong>
-      <p>Fill required</p>
-    </div>
-    <div class="colour-card">
-      <div class="swatch" style="background:#4a90d9;"></div>
-      <strong>Blue</strong>
-      <p>Cut required</p>
-    </div>
-    <div class="colour-card">
-      <div class="swatch" style="background:#4ab74a;"></div>
-      <strong>Green</strong>
-      <p>Grade — at design elevation</p>
-    </div>
-    <div class="colour-card">
-      <div class="swatch" style="background:#f0de4a;"></div>
-      <strong>Yellow</strong>
-      <p>Utility warning — call before you dig</p>
-    </div>
-    <div class="colour-card">
-      <div class="swatch" style="background:#ffffff;border:1px solid #333;"></div>
-      <strong>White</strong>
-      <p>General survey / alignment</p>
-    </div>
-    <div class="colour-card">
-      <div class="swatch" style="background:#d94ae8;"></div>
-      <strong>Pink/Purple</strong>
-      <p>Varies — check with surveyor</p>
-    </div>
-  </div>
-
-  <p>When in doubt about a colour, ask the surveyor. Do not assume.</p>
+  <aside class="locate-warning">
+    <strong>Watch for utility locate marks.</strong>
+    <p>Utility crews use these colours too. That blue flag could mark a water line.</p>
+    <ul>
+      <li><strong>Red</strong> — electric power lines and cables</li>
+      <li><strong>Orange</strong> — communications, alarm or signal lines</li>
+      <li><strong>Yellow</strong> — gas, oil, steam or petroleum lines</li>
+      <li><strong>Blue</strong> — drinking water lines</li>
+      <li><strong>Green</strong> — sewer and drain lines</li>
+    </ul>
+    <p><strong>If you're not sure what a mark means, stop and ask.</strong> Check with the survey crew. If it could be a utility mark, get the locator to confirm it before you dig.</p>
+    <a href="https://www.bc1c.ca/long-weekend-gardening/">BC 1 Call utility marking colour code</a>
+  </aside>
 
   <h2>Slope Stakes</h2>
 
@@ -148,15 +123,17 @@
 
   <h2>Station Numbers</h2>
 
-  <p>Stakes also carry a station number — the distance along the road alignment from a known reference point. Stations are usually in metres (in Canada) or feet (on older or US projects).</p>
+  <p>The station tells you where you are along the road. Measure along the centreline, around the curves and all.</p>
 
   <div class="example-box">
-    <div class="label">Example with station</div>
-    STA 14+50<br>
+    <div class="label">Example with station · metres</div>
+    STA 2+450<br>
     C 1.15
   </div>
 
-  <p>STA 14+50 means 1,450 metres from the project start point (or 14 stations of 100m each, plus 50m). This tells you exactly where along the road this stake belongs. If you find a stake that seems out of place, the station number tells you where it came from.</p>
+  <p><strong>2+450 = 2,450 m</strong> along the alignment from station 0+000. The 2 gives you 2,000 m and the 450 adds another 450 m. At that station, "C 1.15" means cut 1.15 m.</p>
+
+  <p>Some jobs use 100 m or 100 ft stations. Check the plans and ask the survey crew how they number stations and where the numbering starts.</p>
 
   <h2>Working to Grade — The Practical Part</h2>
 
