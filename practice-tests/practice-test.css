@@ -370,3 +370,56 @@ footer a { color: var(--accent); text-decoration: none; }
   .nav-buttons { flex-direction: column; }
   .nav-buttons .btn { width: 100%; }
 }
+
+/* Subject results and exam history */
+.report{color:#202a27;text-align:left;line-height:1.45}
+.result-top,.counts{background:#192925;color:#fff;display:flex;align-items:center;gap:26px;padding:28px}
+.result-top{border-top:5px solid #ffa230}
+.disc{border-radius:50%;background:conic-gradient(#ffa230 var(--pct),#46534e 0);padding:10px;flex:none}
+.disc strong{display:grid;place-items:center;background:#192925;width:116px;height:116px;border-radius:50%;font:700 49px var(--head)}
+.report h2{font:700 clamp(26px,4vw,36px)/1.12 var(--head);margin:4px 0 8px;color:inherit;letter-spacing:0}
+.kicker{font-size:14px;color:#ffbd65;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.counts{padding:12px 0;border-top:1px solid #40524b;gap:0}
+.counts div{flex:1;text-align:center;font-size:16px}
+.counts div+div{border-left:1px solid #52645c}
+.counts b{font-size:22px;margin-right:4px}
+.muted,.log p{font-size:15px;color:#525e59;margin:10px 0}
+.plan{background:#ffefd5;border-left:5px solid #f99b24;padding:18px 22px;margin:20px 0 28px}
+.plan h2{font-size:29px}
+.plan p{margin:0}
+.actions,.split,.logline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.actions{justify-content:flex-start;margin-top:16px}
+.report .btn{padding:12px 16px;font-size:16px;white-space:normal;min-height:44px}
+.subject,.log{background:white;border:1px solid #d1d7d3;padding:14px 18px 8px;margin:8px 0}
+.subject b,.subject strong{font-size:18px}
+.meter{height:9px;background:#e4e8e4;border-radius:4px;overflow:hidden;margin-top:8px}
+.meter div{height:100%}
+.report small{font-size:15px;color:#4b5852}
+.plain,.subject a{font:600 16px var(--body);background:none;text-decoration:underline;color:#924108;border:none;cursor:pointer;padding:10px 4px}
+.plain{margin-left:10px}
+.log{margin:22px 0;text-align:left;padding:16px}
+.logline{padding:10px 0;border-top:1px solid #ddd}
+.log summary{font-weight:700;cursor:pointer}
+.change{color:#accfc2}
+#filter{font:inherit;border:1px solid #88938d;background:white;color:#222;padding:8px;border-radius:4px}
+#result-title:focus{outline:0}
+.review-section{margin-top:12px}
+.review-question{overflow-wrap:anywhere}
+.report .btn-secondary:hover{background:white}
+ @media(max-width:560px){.result-top{padding:18px 12px;gap:14px;font-size:15px}
+.disc{padding:7px}
+.disc strong{width:77px;height:77px;font-size:34px}
+.counts b{display:block}
+.counts div{font-size:14px}
+.plan,.subject{padding:12px}
+.actions .btn{width:100%}
+.subject b,.subject strong{font-size:16px}
+.report small{font-size:14px}
+.report h2{font-size:25px}
+.kicker{font-size:12px}
+}
+
+.disc strong{font-size:40px}
+@media(max-width:560px){.disc strong{font-size:26px}
+.kicker{letter-spacing:0}
+}
