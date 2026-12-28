@@ -9,19 +9,19 @@ gtag('config','G-69K981KFVB');
 </script>
 <style>
 @font-face{font-family:B;src:url(/fonts/barlow-latin-400-normal.woff2)}@font-face{font-family:B;font-weight:600 900;src:url(/fonts/barlow-latin-600-normal.woff2)}@font-face{font-family:H;font-weight:400 900;src:url(/fonts/barlow-condensed-latin-700-normal.woff2)}
-*{box-sizing:border-box}body{margin:0;background:#f3f2ed;color:#212621;font:18px/1.4 B,Arial,sans-serif}header{background:#191d1b;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
+*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#1b1b1a;font:18px/1.4 B,Arial,sans-serif}header{background:#1b1b1a;color:white}.wrap{width:min(1180px,94%);margin:auto}header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header .wrap{height:64px}a{color:inherit}header a{text-decoration:none;font-size:16px}.brand{font:30px H;display:flex;align-items:center;gap:7px}.brand span span{color:#ff942e}.brand img{width:48px}h1,h2,p{margin:0}h1{font:clamp(44px,5vw,70px)/1 H}h2{font:34px/1.05 H}button,input{font:inherit;color:inherit}button{background:white;border:1px solid #a9afa9;cursor:pointer;font-weight:700;min-height:46px;border-radius:5px}button:hover{border-color:#222}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #247ab7;outline-offset:3px}.intro{padding:26px 0 20px}.cap{font:bold 14px B;letter-spacing:1.7px;text-transform:uppercase;color:#955016}.intro .cap{margin-bottom:5px}.score{font:bold 19px B;text-align:right}.score small{display:block;font:15px B;color:#596059}
 .grid{display:grid;grid-template-columns:1.4fr 1fr;box-shadow:0 5px 20px #35281116;background:#fff;border-radius:10px;overflow:hidden}
-.field{background:#242c28;color:white;display:flex;flex-direction:column;justify-content:space-between}
-.strip{padding:12px 18px;font-size:16px}.strip b{color:#ffb34e}
+.field{background:#141413;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.strip{padding:12px 18px;font-size:16px}.strip b{color:#f57c00}
 #view{display:block;flex:none;aspect-ratio:660/420;width:100%;height:auto;margin:auto}
-#crew{padding:16px 20px;font-size:17px;background:#202723;min-height:85px}
-#crew b{color:#ffc067}
+#crew{padding:16px 20px;font-size:17px;background:#1b1b1a;min-height:85px}
+#crew b{color:#f57c00}
 form{padding:clamp(18px,2.3vw,32px);display:flex;flex-direction:column;gap:15px;justify-content:center}
 #check{background:#ff9226;border:none;font-size:20px;min-height:50px;width:100%}
-#check:hover{background:#ffad5c}
+#check:hover{background:#f57c00}
 #options{display:grid;gap:7px}
 #options button{text-align:left;padding:9px 14px}
-button[aria-pressed=true]{background:#23443e;color:white}
+button[aria-pressed=true]{background:#1b1b1a;color:white}
 button:disabled{cursor:default}
 #feedback{padding:12px;font-size:16px;background:#fff0da;border-left:4px solid #e68920}
 #feedback:empty,[hidden]{display:none!important}
@@ -36,7 +36,7 @@ input[type=text]{width:100%;display:block;border:1px solid #919990;border-radius
 label{font-size:16px;font-weight:bold}
 .route{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:18px 0}
 .route div{font-size:16px;font-weight:bold;padding:8px 0;border-top:5px solid #c7cdc5}
-.route .on{border-color:#f5821b}.route .done{border-color:#207350;color:#216847}
+.route .on{border-color:#f57c00}.route .done{border-color:#207350;color:#216847}
 .bottom{font-size:15px;padding-bottom:18px;color:#505853}.bottom button{background:none;border:none;text-decoration:underline;flex:none}
 #view text{font-family:B,sans-serif;font-weight:bold}
 #marker{cursor:ns-resize;touch-action:none}
@@ -44,10 +44,10 @@ label{font-size:16px;font-weight:bold}
 @media(max-width:850px){.grid{display:block}.wrap{width:min(96%,590px)}header .wrap{height:50px}.brand{font-size:24px}.brand img{width:30px}header a{font-size:14px}.intro{padding:10px 3px}.intro h1{font-size:38px}.score{font-size:15px}.score small{font-size:13px}.cap{font-size:12px}.strip{padding:6px 10px;font-size:14px}#crew{min-height:0;padding:10px 12px;font-size:16px}form{gap:10px;padding:14px}h2{font-size:28px}#task{font-size:17px}.controls{padding:9px}.route{grid-template-columns:repeat(4,1fr);gap:4px}.route div{font-size:14px}}
 
 #rod{touch-action:none;cursor:ew-resize}#receiver{touch-action:none;cursor:ns-resize}
-#view{user-select:none}.field{justify-content:start}.strip{background:#202723}.strip button{font-size:15px;min-height:36px;padding:5px 12px;background:#39453f;color:white;border-color:#68726c}
+#view{user-select:none}.field{justify-content:start}.strip{background:#1b1b1a}.strip button{font-size:15px;min-height:36px;padding:5px 12px;background:#39453f;color:white;border-color:#68726c}
 #view{margin:0}#crew{min-height:0;padding:12px 18px;font-size:16px;flex:1}
 #stations,.ledger{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-#stations{padding:12px;background:#242c28}#stations button{background:#3a4540;border:1px solid #707d75;color:white;font-size:16px;min-height:44px}
+#stations{padding:12px;background:#141413}#stations button{background:#3a4540;border:1px solid #707d75;color:white;font-size:16px;min-height:44px}
 #stations [aria-pressed=true]{background:#ffaf46;color:#181c18;border-color:#ffaf46}
 #stations button:hover{border-color:white}
 #panel{gap:12px}#read{padding:10px 14px;border-radius:5px;background:#e2edea;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
@@ -60,7 +60,7 @@ label{font-size:16px;font-weight:bold}
 @media(max-width:850px){#stations{padding:7px}#stations button{font-size:14px;padding:3px}#crew{padding:8px 10px;font-size:15px}#panel{gap:9px}.ledger{grid-template-columns:1fr 1fr}.controls{padding:8px}.strip button{min-height:34px}}
 </style>
 <header><div class="wrap"><div class="brand"><img src="/img/excavator-small.webp" alt=""><span>Dirt<span>School</span></span></div><a href="/#learn-grade">← Grading lessons</a></div></header>
-<main class="wrap"><div class="row intro"><div><div class="cap">Operator practice</div><h1>Laser Level</h1><a href="/training" style="display:inline-block;padding:10px 14px;margin:10px 0;border-radius:7px;background:#ffbf41;color:#17332a;font:bold 16px system-ui">My training · Daily challenge →</a></div><div id="score" class="score"></div></div>
+<main class="wrap"><div class="row intro"><div><div class="cap">Operator practice</div><h1>Laser Level</h1><a href="/training" style="display:inline-block;padding:10px 14px;margin:10px 0;border-radius:7px;background:#f57c00;color:#1b1b1a;font:bold 16px system-ui">My training · Daily challenge →</a></div><div id="score" class="score"></div></div>
 <div class="grid"><section class="field">
 <div class="row strip"><b id="site"></b><button id="sound" type="button" aria-pressed="false">Sound off</button></div>
 <svg id="view" viewBox="0 0 660 420" role="img" aria-labelledby="desc">

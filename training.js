@@ -31,16 +31,16 @@ function problem(t,i,seed){
  const err=[25,-12,0,8,-35][i],offset=[0,0,0,-15,10][i],target=base+offset,edge=target+err
  return {prompt:'Move the simulated cutting edge to target. Enter the signed change in cm. Positive raises it, negative lowers it.',hint:'Target = design + signed offset. Subtract the current edge elevation from target.',answer:-err,unit:'cm',explain:'Target '+m(target)+' m minus edge '+m(edge)+' m = '+(-err)+' cm.',draw:v=>{
  const y=132-Math.min(70,Math.max(-70,(err+v)*1.7))
- return text(180,24,'DESIGN '+m(base)+' m   /   OFFSET '+offset+' cm')+'<path d="M0 169L100 160 230 185 360 160V240H0" fill="#805d3c"/><path d="M12 132H348" stroke="#63e5bb" stroke-dasharray="7 4" stroke-width="3"/><path d="M120 '+(y-24)+'h100l18 24H120Z" fill="#ffbd3e"/>'+text(180,49,'Starting edge '+m(edge)+' m')+text(180,228,'PREVIEW  '+m(edge+v)+' m')}}
+ return text(180,24,'DESIGN '+m(base)+' m   /   OFFSET '+offset+' cm')+'<path d="M0 169L100 160 230 185 360 160V240H0" fill="#454545"/><path d="M12 132H348" stroke="#fff" stroke-dasharray="7 4" stroke-width="3"/><path d="M120 '+(y-24)+'h100l18 24H120Z" fill="#f57c00"/>'+text(180,49,'Starting edge '+m(edge)+' m')+text(180,228,'PREVIEW  '+m(edge+v)+' m')}}
  }
  if(t==='ditch'){
  const d=[1,2,1.5,2,1][i],b=[2,1,3,2,1][i]+shift%4,l=[2,3,2,1.5,3][i],r=[2,3,3,2,2][i],top=b+d*(l+r),len=20+shift
  const scale=300/top,left=30+l*d*scale,right=left+b*scale,bot=72+d*scale
- return {prompt:['How far does the left side run horizontally?','Find the full top width.','Find the full top width.','Find the cross-sectional area.','Find the volume over '+len+' m of uniform ditch.'][i],unit:['m','m','m','m²','m³'][i],answer:[l*d,top,top,(top+b)*d/2,(top+b)*d/2*len][i],hint:'Each side runs depth × its horizontal ratio. Average the two widths for area, then multiply area by length for volume.',explain:'Side runs '+l*d+' and '+r*d+' m. Top = '+top+' m. Area = ('+top+' + '+b+') × '+d+' ÷ 2 = '+(top+b)*d/2+' m².'+(i===4?' Multiply by '+len+' m.':''),draw:()=>text(180,26,'DEPTH '+d+' m   /   HORIZONTAL : VERTICAL')+'<path d="M0 72H30L'+left+' '+bot+'H'+right+'L330 72H360V240H0Z" fill="#89603b"/><path d="M30 72H330" stroke="#8ceac4" stroke-dasharray="6 3"/>'+text(52,63,l+'H : 1V')+text(304,63,r+'H : 1V')+text(180,bot+24,'Base '+b+' m')}
+ return {prompt:['How far does the left side run horizontally?','Find the full top width.','Find the full top width.','Find the cross-sectional area.','Find the volume over '+len+' m of uniform ditch.'][i],unit:['m','m','m','m²','m³'][i],answer:[l*d,top,top,(top+b)*d/2,(top+b)*d/2*len][i],hint:'Each side runs depth × its horizontal ratio. Average the two widths for area, then multiply area by length for volume.',explain:'Side runs '+l*d+' and '+r*d+' m. Top = '+top+' m. Area = ('+top+' + '+b+') × '+d+' ÷ 2 = '+(top+b)*d/2+' m².'+(i===4?' Multiply by '+len+' m.':''),draw:()=>text(180,26,'DEPTH '+d+' m   /   HORIZONTAL : VERTICAL')+'<path d="M0 72H30L'+left+' '+bot+'H'+right+'L330 72H360V240H0Z" fill="#454545"/><path d="M30 72H330" stroke="#fff" stroke-dasharray="6 3"/>'+text(52,63,l+'H : 1V')+text(304,63,r+'H : 1V')+text(180,bot+24,'Base '+b+' m')}
  }
  const point=['B','C','A','D','C'][i],delta=[20,-15,0,-5,32][i],spots=['A','B','C','D'].map((id,j)=>({id,x:89+182*(j%2),y:70+102*Math.floor(j/2),fg:base-j*12,eg:base-j*12+(id===point?delta:[-7,15,8,-24][j])}))
  const hit=spots.find(x=>x.id===point)
- return {prompt:'At '+point+', how much earthwork is needed? Enter a positive number for cut, negative for fill or zero for on grade.',unit:'cm',answer:delta,hint:'Compare existing ground (EG) with finished grade (FG) at the same letter. Higher ground means cut.',explain:'At '+point+', '+m(hit.eg)+' − '+m(hit.fg)+' m. '+dir(delta)+'.',draw:()=>'<path d="M89 70H271V172H89Z" stroke="#65dec8" fill="#27564d"/>'+spots.map(s=>'<rect x="'+(s.x-68)+'" y="'+(s.y-44)+'" width="136" height="89" rx="8" fill="#102a27" stroke="'+(s.id===point?'#ffbf41':'#60877c')+'"/>'+text(s.x,s.y-21,s.id,'#ffbf41')+text(s.x,s.y+4,'EG '+m(s.eg))+text(s.x,s.y+27,'FG '+m(s.fg),'#8ef0d6')).join('')+text(180,237,'PAD   /   ELEVATIONS IN METRES')}
+ return {prompt:'At '+point+', how much earthwork is needed? Enter a positive number for cut, negative for fill or zero for on grade.',unit:'cm',answer:delta,hint:'Compare existing ground (EG) with finished grade (FG) at the same letter. Higher ground means cut.',explain:'At '+point+', '+m(hit.eg)+' − '+m(hit.fg)+' m. '+dir(delta)+'.',draw:()=>'<path d="M89 70H271V172H89Z" stroke="#fff" fill="#454545"/>'+spots.map(s=>'<rect x="'+(s.x-68)+'" y="'+(s.y-44)+'" width="136" height="89" rx="8" fill="#1b1b1a" stroke="'+(s.id===point?'#f57c00':'#999999')+'"/>'+text(s.x,s.y-21,s.id,'#f57c00')+text(s.x,s.y+4,'EG '+m(s.eg))+text(s.x,s.y+27,'FG '+m(s.fg),'#ffab52')).join('')+text(180,237,'PAD   /   ELEVATIONS IN METRES')}
 }
 function drill(route){
  const daily=route==='daily',day=date(),t=daily?types[day%3]:route,k=key(route),max=daily?1:5
@@ -73,7 +73,7 @@ function drill(route){
  control('Show side runs',()=>{
  const on=svg.querySelector('.runs')
  if(on){on.remove();tools.firstChild.textContent='Show side runs';return}
- svg.insertAdjacentHTML('beforeend','<path class="runs" d="M'+pts[3]+' 72V'+pts[4]+'M'+pts[5]+' 72V'+pts[4]+'" stroke="#ffc758" stroke-width="3" stroke-dasharray="4 3"/>')
+ svg.insertAdjacentHTML('beforeend','<path class="runs" d="M'+pts[3]+' 72V'+pts[4]+'M'+pts[5]+' 72V'+pts[4]+'" stroke="#f57c00" stroke-width="3" stroke-dasharray="4 3"/>')
  tools.firstChild.textContent='Hide side runs'
  })
  readout.textContent='Read the two sides separately. H = horizontal, V = vertical.'
