@@ -22,9 +22,9 @@ function metrics(v){
 function records(){
  R.sync()
  const v=R.stats()
- const labels={cutfill:'Cut or fill',stakes:'Grade stakes',laser:'Laser level',...names}
+ const labels={inspection:'Excavator walkaround',math:'Construction math',faults:'Troubleshooting',cutfill:'Cut or fill',stakes:'Grade stakes',laser:'Laser level',...names}
  let content='<h1>Badges & personal bests</h1>'+metrics(v)+'<section class="records"><h2>Best completed runs</h2><p>Simulator scores count correct answers on the first try. Retaking a drill keeps your best.</p>'
- for(const [t,label] of Object.entries(labels))content+='<article>'+label+'<strong>'+(v.best[t]===undefined?'—':v.best[t]+' / '+({stakes:8,laser:8,cutfill:6}[t]||5))+'</strong></article>'
+ for(const [t,label] of Object.entries(labels))content+='<article>'+label+'<strong>'+(v.best[t]===undefined?'—':v.best[t]+' / '+({inspection:12,math:12,faults:6,stakes:8,laser:8,cutfill:6}[t]||5))+'</strong></article>'
  for(const t of ['assessment','iuoe','red-seal','nccer','airbrake']){
  const r=v.tests[t];content+='<article>'+(t==='assessment'?'Operator assessment':t.replace('-',' ').toUpperCase())+'<strong>'+(r?r.right+' / '+r.total:'—')+'</strong></article>'
  }
@@ -68,7 +68,12 @@ function dashboard(){
  const path=get('dirtschool.paths.v1'),day=v.days[date()],done=day&&day.done!==false
  const a=get('ds.assessment.1'),latest=a.history?.[0]
  const label=a.run?'Resume question '+(Number(a.run.i)+1)+' of 25':latest?'My plan · '+latest.done.length+'/7 days complete':'Take the operator knowledge check'
- let html='<h1>My training</h1>'+metrics(v)+'<a class="btn" href="/assessment">'+label+' →</a><div class="grid"><section class="dark"><small>'+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})+'</small><h2>Daily challenge</h2><p>'+fieldQuestion(date()).title+' · One field problem</p><a class="btn" href="#daily">'+(done?'Review answer ✓':'Try today’s problem →')+'</a></section><section><small>Learning paths</small><h2>Lesson progress</h2>'+bar(Array.isArray(path.done)?path.done.length:0,20)+'<p><a href="/#start-here">Continue learning →</a></p></section></div><h2>Simulator practice</h2><div class="grid">'
+ let html='<h1>My training</h1>'+metrics(v)+'<a class="btn" href="/assessment">'+label+' →</a><div class="grid"><section class="dark"><small>'+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})+'</small><h2>Daily challenge</h2><p>'+fieldQuestion(date()).title+' · One field problem</p><a class="btn" href="#daily">'+(done?'Review answer ✓':'Try today’s problem →')+'</a></section><section><small>Learning paths</small><h2>Lesson progress</h2>'+bar(Array.isArray(path.done)?path.done.length:0,20)+'<p><a href="/#start-here">Continue learning →</a></p></section></div><h2>Operator workshop</h2><div class="grid">'
+ for(const [id,label,max] of [['inspection','Excavator walkaround',12],['math','Construction math',12],['faults','Troubleshooting',6]]){
+ const n=get(key(id)).n||0
+ html+='<a class="card" href="/workshop#'+id+'"><small>'+(n===max?'Review ✓':n?'Resume →':'Start →')+'</small><h2>'+label+'</h2>'+bar(n,max)+'</a>'
+ }
+ html+='</div><h2>Simulator practice</h2><div class="grid">'
  for(let [id,label,url,max] of [...types.map(t=>[key(t),names[t],'#'+t,5]),...['cutfill','stakes','laser'].map((k,i)=>['dirtschool.'+k+'.v1',['Cut or fill','Grade stakes','Laser level'][i],['/cut-or-fill','/grade-stakes','/laser-level'][i],i?8:6])]){
  const s=get(id),n=Math.min(max,Math.max(0,Number(s.n)||0))
  html+='<a class="card" href="'+url+'"><small>'+(n===max?'Complete ✓':n?'Resume →':'Start →')+'</small><h2>'+label+'</h2>'+bar(n,max)+'</a>'
@@ -78,7 +83,7 @@ function dashboard(){
  const r=get('ds:exam:v1:'+t)[0]
  html+='<article><a href="/practice-tests/'+t+'-practice-test">'+t.replace('-',' ').toUpperCase()+' →</a> &nbsp; '+(r&&Number.isInteger(r.right)&&r.total>0?+r.right+' / '+Number(r.total)+' · '+new Date(r.date).toLocaleDateString():'No attempt saved')+'</article>'
  }
- view.innerHTML=html+'</section><details style="margin-top:20px"><summary>How do I earn XP?</summary><p>Earn 20 XP for today’s challenge and 5 extra on your first try without hints. Each new simulator problem earns 10 XP, each new learning step earns 5, and your first completed assessment and each different full exam earn 50 each. Repeating them can improve your best score. Clearing an exam history also removes its saved credit.</p><p>Only daily challenges count toward streaks. Finish by local midnight. A missed day breaks the streak but keeps your best. Progress belongs to this browser.</p></details><nav><a href="https://dirtcalculator.ca/planner">Open job planner →</a><a href="/guides/">Study guides →</a></nav>'
+ view.innerHTML=html+'</section><details style="margin-top:20px"><summary>How do I earn XP?</summary><p>Earn 20 XP for today’s challenge and 5 extra on your first try without hints. Each new workshop or simulator problem earns 10 XP, each new learning step earns 5, and your first completed assessment and each different full exam earn 50 each. Repeating them can improve your best score. Clearing an exam history also removes its saved credit.</p><p>Only daily challenges count toward streaks. Finish by local midnight. A missed day breaks the streak but keeps your best. Progress belongs to this browser.</p></details><nav><a href="https://dirtcalculator.ca/planner">Open job planner →</a><a href="/guides/">Study guides →</a></nav>'
 }
 const text=(x,y,s,c='#fff')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="16" font-weight="700">'+s+'</text>'
 const m=x=>(x/100).toFixed(2),dir=x=>x>0?'Cut '+x+' cm':x<0?'Fill '+(-x)+' cm':'On grade'

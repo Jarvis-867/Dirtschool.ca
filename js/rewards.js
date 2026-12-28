@@ -1,6 +1,6 @@
 // Only this browser's training milestones. No account or network calls.
 window.DirtRewards=(()=>{
- const key='ds.rewards.1',limits={gps:5,ditch:5,plan:5,cutfill:6,stakes:8,laser:8}
+ const key='ds.rewards.1',limits={inspection:12,math:12,faults:6,gps:5,ditch:5,plan:5,cutfill:6,stakes:8,laser:8}
  const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000}
  let temp={},offline=false
  function read(k){try{return JSON.parse(localStorage.getItem(k))||{}}catch{offline=true;return {}}}
@@ -29,7 +29,7 @@ window.DirtRewards=(()=>{
  function track(k,x){const v=load();capture(v,k,x);save(v)}
  function sync(){
  const v=load()
- for(const k of ['dirtschool.paths.v1','ds.assessment.1',...['gps','ditch','plan'].map(t=>'ds.drill.1.'+t),...['cutfill','stakes','laser'].map(t=>'dirtschool.'+t+'.v1'),...['iuoe','nccer','red-seal','airbrake'].map(t=>'ds:exam:v1:'+t)])capture(v,k,read(k))
+ for(const k of ['dirtschool.paths.v1','ds.assessment.1',...['gps','ditch','plan','inspection','math','faults'].map(t=>'ds.drill.1.'+t),...['cutfill','stakes','laser'].map(t=>'dirtschool.'+t+'.v1'),...['iuoe','nccer','red-seal','airbrake'].map(t=>'ds:exam:v1:'+t)])capture(v,k,read(k))
  const old=read('ds.drill.1.daily')
  if(Number.isInteger(old.day)&&old.n===1&&old.day<=today()&&!v.days[old.day])v.days[old.day]={first:old.score===1,legacy:true}
  save(v)
@@ -40,7 +40,7 @@ window.DirtRewards=(()=>{
  for(const day of days){streak=last===day-1?streak+1:1;longest=Math.max(longest,streak);last=day}
  if(last<now-1)streak=0
  const clean=days.filter(d=>v.days[d].first).length
- const solved=Object.values(v.levels).reduce((a,b)=>a+b,0),courses=Object.keys(v.best).length
+ const solved=Object.values(v.levels).reduce((a,b)=>a+b,0),courses=['gps','ditch','plan','cutfill','stakes','laser'].filter(t=>t in v.best).length
  const tests=Object.values(v.tests),xp=days.length*20+clean*5+solved*10+v.steps.length*5+tests.length*50
  const badges=[
  ['First shift','Finish a daily challenge',days.length,1],
@@ -49,7 +49,7 @@ window.DirtRewards=(()=>{
  ['Thirty straight','Consecutive challenge days',longest,30],
  ['First pass','Daily problems right first try',clean,10],
  ['Field practice','Different simulator problems solved',solved,15],
- ['All rounder','Finish all six simulators',courses,6],
+ ['All rounder','Finish all six original simulators',courses,6],
  ['Clean run','Perfect simulator runs in different topics',Object.keys(v.best).filter(k=>v.best[k]===limits[k]).length,1],
  ['Study habit','Different lesson steps completed',v.steps.length,10],
  ['Test day','Complete the operator assessment',Number(!!v.tests.assessment),1],
