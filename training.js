@@ -9,7 +9,9 @@ const bar=(n,max)=>'<progress max="'+max+'" value="'+n+'"></progress>'+n+' / '+m
 const key=t=>'ds.drill.1.'+t
 function dashboard(){
  const path=get('dirtschool.paths.v1'),day=get(key('daily')),done=day.day===date()&&day.n===1
- let html='<h1>My training</h1><div class="grid"><section class="dark"><small>'+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})+'</small><h2>Daily challenge</h2><p>'+names[types[date()%3]]+' · One field problem</p><a class="btn" href="#daily">'+(done?'Review answer ✓':'Try today’s problem →')+'</a></section><section><small>Learning paths</small><h2>Lesson progress</h2>'+bar(Array.isArray(path.done)?path.done.length:0,20)+'<p><a href="/#start-here">Continue learning →</a></p></section></div><h2>Simulator practice</h2><div class="grid">'
+ const a=get('ds.assessment.1'),latest=a.history?.[0]
+ const label=a.run?'Resume question '+(Number(a.run.i)+1)+' of 25':latest?'My plan · '+latest.done.length+'/7 days complete':'Take the operator knowledge check'
+ let html='<h1>My training</h1><a class="btn" href="/assessment">'+label+' →</a><div class="grid"><section class="dark"><small>'+new Date().toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'})+'</small><h2>Daily challenge</h2><p>'+names[types[date()%3]]+' · One field problem</p><a class="btn" href="#daily">'+(done?'Review answer ✓':'Try today’s problem →')+'</a></section><section><small>Learning paths</small><h2>Lesson progress</h2>'+bar(Array.isArray(path.done)?path.done.length:0,20)+'<p><a href="/#start-here">Continue learning →</a></p></section></div><h2>Simulator practice</h2><div class="grid">'
  for(let [id,label,url,max] of [...types.map(t=>[key(t),names[t],'#'+t,5]),...['cutfill','stakes','laser'].map((k,i)=>['dirtschool.'+k+'.v1',['Cut or fill','Grade stakes','Laser level'][i],['/cut-or-fill','/grade-stakes','/laser-level'][i],i?8:6])]){
  const s=get(id),n=Math.min(max,Math.max(0,Number(s.n)||0))
  html+='<a class="card" href="'+url+'"><small>'+(n===max?'Complete ✓':n?'Resume →':'Start →')+'</small><h2>'+label+'</h2>'+bar(n,max)+'</a>'
