@@ -35,7 +35,7 @@ function question(){
  $('next').onclick=()=>{
  if(!item.pick)return
  if(!last){r.i++;save();return question()}
- data.history.unshift({date:Date.now(),items:r.items,done:[]});data.history.length=Math.min(10,data.history.length);delete data.run;save();report()
+ data.history.unshift({date:Date.now(),items:r.items,done:[]});data.history.length=Math.min(10,data.history.length);delete data.run;save();window.DirtRewards?.track(key,data);report()
  }
 }
 function score(r){return r.items.filter(x=>x.pick===1).length}

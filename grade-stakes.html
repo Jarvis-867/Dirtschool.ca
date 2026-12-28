@@ -96,7 +96,7 @@ label{font-size:16px;font-weight:bold}
 <p><a style="color:#125233;text-decoration:underline" href="/laser-level">Try the free laser level simulator →</a></p>
 <p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
 <a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=grade-stakes">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
-<script>
+<script src="/js/rewards.js"></script><script>
 const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.stakes.v1';
 const rounds=[
 ['Cut','Set the grade',['1+120','C 0.45','HUB'],'C means cut. Distances are in metres from the top of the hub.','Drag the green line to the finished grade shown on the lath. The dashed line is the hub reference.','height',-45,'Cut puts grade below the reference. Each click is 0.05 m.','C 0.45 puts finished grade 45 cm below the hub top.'],
@@ -128,7 +128,7 @@ document.getElementById('field-guide').addEventListener('click',()=>gtag('event'
  guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'grade-stakes',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
 }));
 function save(){
- if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ if(available)try{localStorage.setItem(key,JSON.stringify(state));window.DirtRewards?.track(key,state)}catch{available=false}
  $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Practice drawings only. Check the job legend and survey reference.'
  $('score').innerHTML=state.n+' of 8 complete<small>'+state.first+' right first try</small>';
  $('route').innerHTML=rounds.map((v,i)=>'<div class="'+(i<state.n?'done':i===state.n?'on':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+v[0]+'</div>').join('');

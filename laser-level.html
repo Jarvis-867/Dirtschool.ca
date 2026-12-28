@@ -123,7 +123,7 @@ label{font-size:16px;font-weight:bold}
 <p><a style="color:#125233;text-decoration:underline" href="/blog/how-to-read-cut-fill-drawings">Read a cut and fill drawing →</a></p>
 <p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
 <a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=laser-level">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
-<script>
+<script src="/js/rewards.js"></script><script>
 const $=id=>document.getElementById(id),fmt=n=>(n/100).toFixed(2),key='dirtschool.laser.v1';
 const pts=['BM','A','B','C'],x=[266,377,488,599],ground=[10000,10024,9982,10006],foot=ground.map(z=>308+(10000-z)*1.2);
 const rounds=[
@@ -156,7 +156,7 @@ document.getElementById('field-guide').addEventListener('click',()=>gtag('event'
  guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'laser-level',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
 }));
 function save(){
- if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ if(available)try{localStorage.setItem(key,JSON.stringify(state));window.DirtRewards?.track(key,state)}catch{available=false}
  $('saved').textContent=(available?'Saved in this browser. ':'Storage blocked. Progress lasts this visit. ')+'Metric practice model. Beam shown for training. Receiver symbols vary by model.'
  $('score').innerHTML=state.n+' of 8 complete<small>'+state.first+' right first try</small>';
  $('route').innerHTML=rounds.map((v,i)=>'<div class="'+(i<state.n?'done':i===state.n?'on':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+v[0]+'</div>').join('');

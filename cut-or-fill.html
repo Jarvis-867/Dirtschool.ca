@@ -61,7 +61,7 @@ gtag('config','G-69K981KFVB');
 <p><a style="color:#125233;text-decoration:underline" href="/grade-stakes">Read eight grade stakes for free →</a></p>
 <p>Want a plan you can print? Work through 11 questions on a grading plan and check each answer.</p>
 <a style="color:#125233;text-decoration:underline" id="field-guide" href="https://dirtschool.gumroad.com/l/site-plan-grading-plan?utm_source=dirtschool.ca&amp;utm_medium=referral&amp;utm_campaign=grading&amp;utm_content=cut-or-fill">Preview the 24-page Site Plan guide · US$9.99</a></aside></main>
-<script>
+<script src="/js/rewards.js"></script><script>
 const $=id=>document.getElementById(id), fmt=n=>(n/100).toFixed(2), buttons=[...document.querySelectorAll('.choices button')];
 const rounds=[
 ['Pad','The building pad',10235,10210,'Compare the existing ground with the finished grade. What work is needed here?', 'Subtract the lower elevation from the higher one. If the ground is high, take material off.', '102.35 − 102.10 = 0.25 m. Remove 25 cm.'],
@@ -96,7 +96,7 @@ document.getElementById('field-guide').addEventListener('click',()=>gtag('event'
  guide_id:'site-plan-grading-plan',placement:'simulator_complete',simulator_id:'cut-or-fill',link_url:'https://dirtschool.gumroad.com/l/site-plan-grading-plan'
 }));
 function save(){
- if(available)try{localStorage.setItem(key,JSON.stringify(state))}catch{available=false}
+ if(available)try{localStorage.setItem(key,JSON.stringify(state));window.DirtRewards?.track(key,state)}catch{available=false}
  $('save').textContent=(available?'Progress saved in this browser. ':'Storage blocked. Progress lasts for this visit. ')+'Side view at one point. Vertical differences exaggerated.'
  $('score').innerHTML=state.n+' of 6 complete<small>'+state.first+' right first try</small>'
  $('route').innerHTML=rounds.map((r,i)=>'<div class="stop '+(i<state.n?'done':i===state.n?'current':'')+'">'+(i<state.n?'✓ ':'0'+(i+1)+' · ')+r[0]+'</div>').join('')

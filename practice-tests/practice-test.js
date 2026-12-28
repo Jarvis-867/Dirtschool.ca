@@ -267,7 +267,7 @@
   }
   document.addEventListener('click',ev=>{
     if(ev.target.matches('.clear')&&confirm('Clear the saved scores for this exam on this browser?')){
-      try{localStorage.removeItem(storageKey)}catch{saved=false}
+      try{localStorage.removeItem(storageKey);window.DirtRewards?.clearExam(exam)}catch{saved=false}
       $$('.log').forEach(el=>el.outerHTML=historyBox());
       $$('.change').forEach(el=>el.remove());
     }
@@ -304,7 +304,7 @@
     const weak=subjects.filter(x=>x.wrong>0).sort((a,b)=>b.wrong/(b.wrong+b.right)-a.wrong/(a.wrong+a.right)||b.wrong-a.wrong)[0];
     const prior=records()[0];
     if(!missing&&!drill&&remember){
-      try{localStorage.setItem(storageKey,JSON.stringify([{date:Date.now(),right:correct,total},...records()].slice(0,10)))}catch{saved=false}
+      try{localStorage.setItem(storageKey,JSON.stringify([{date:Date.now(),right:correct,total},...records()].slice(0,10)));window.DirtRewards?.track(storageKey,records())}catch{saved=false}
     }
     let compare=!missing&&!drill&&saved&&prior&&remember?correct-prior.right:null;
     if(!drill){if(remember)lastFull.compare=compare;else compare=lastFull.compare}

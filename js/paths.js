@@ -39,6 +39,7 @@
    if(available)try{
      if(started)localStorage.setItem(key,JSON.stringify({last:cards[last].id,done:[...done]}));
      else localStorage.removeItem(key);
+     window.DirtRewards?.track(key,{done:[...done]});
    }catch{available=false}
    render();
  }
