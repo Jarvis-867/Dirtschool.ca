@@ -79,6 +79,7 @@
     });
   }
   function startTest() {
+    if($('#region-options'))$('#region-options').hidden=true;
     if(!drill)recordTest('practice_test_start');
     state.startTime = Date.now();
     // Assign balanced slots once per attempt. Keep the question order for review.
@@ -237,7 +238,16 @@
       if (isAB) guideLink.pathname = '/l/' + albertaEditions[original];
       guideLink.textContent = 'Get the ' + (isAB ? 'Alberta' : original === 'class-pretrip' ? 'BC' : 'BC / Yukon') + ' guide · CAD $9.99';
     }
+    const usPractice=original==='iuoe-study-guide' && new URLSearchParams(location.search).get('edition')==='us';
+    if(usPractice){
+      guideLink.closest('.cta-box').querySelector('h3').textContent='Practising for a US local?';
+      guideLink.previousElementSibling.textContent='Check your local’s test notice. The Local 115 and 955 guides cover Canada. Keep practising here for free.';
+      guideLink.href='/practice-tests/iuoe-us-practice';
+      guideLink.textContent='Review the five US examples';
+      guideLink.removeAttribute('target');
+    }
     guideLink.addEventListener('click', () => {
+      if(usPractice)return;
       if (typeof window.gtag === 'function') {
         window.gtag('event', 'gumroad_click', {
           page_path: location.pathname,
