@@ -1,17 +1,17 @@
-#cost-bundle{grid-column:1/-1;display:grid;grid-template-columns:195px 1fr auto;align-items:center;gap:22px;background:#141413;color:#fff;border-radius:8px;border-left:6px solid #f57c00;padding:23px 28px}
-#cost-bundle[hidden]{display:none}
-#cost-bundle .covers{display:flex;align-items:center;justify-content:center;padding:6px}
-#cost-bundle img{width:96px;height:130px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(3px 6px 6px #0009)}
-#cost-bundle img+img{margin-left:-20px;transform:rotate(6deg)}
-#cost-bundle small{font:700 14px B,Arial,sans-serif;letter-spacing:1px;color:#ff942b}
-#cost-bundle h2{font:700 36px/1.06 H,Impact,sans-serif;color:white;margin:5px 0 8px}
-#cost-bundle p{color:#fff;margin:5px 0;font-size:17px;line-height:1.35}
-#cost-bundle .look{display:inline-block;color:white;font-weight:bold;font-size:16px;margin:6px 16px 0 0}
-#cost-bundle .deal{padding-left:24px;border-left:1px solid #555}
-#cost-bundle strong{font:700 36px/1.2 H,Impact,sans-serif}
-#cost-bundle .go{display:block;background:#f57c00;color:#141413;font-weight:bold;text-decoration:none;padding:12px 16px;text-align:center;border-radius:5px;margin-top:12px}
-#cost-bundle .go:hover{text-decoration:underline}
-#cost-bundle a:focus-visible{outline:3px solid #fff;outline-offset:4px}
-#cost-bundle.single{margin-top:18px}
-@media(max-width:1000px){#cost-bundle{grid-template-columns:124px 1fr auto;padding:18px;gap:16px}#cost-bundle img{width:65px;height:100px}#cost-bundle .deal{padding-left:14px}#cost-bundle h2{font-size:30px}}
-@media(max-width:760px){#cost-bundle{grid-template-columns:1fr;padding:18px;gap:12px;border-left:none;border-top:5px solid #f57c00}#cost-bundle .deal{border:0;border-top:1px solid #555;padding:12px 0 0}#cost-bundle img{height:110px;width:83px}#cost-bundle .look{padding:5px 0}#cost-bundle .deal p{display:inline-block;margin-left:10px}#cost-bundle strong{font-size:30px}}
+:is(#cost-bundle,#first-bundle){grid-column:1/-1;display:grid;grid-template-columns:195px 1fr auto;align-items:center;gap:22px;background:#141413;color:#fff;border-radius:8px;border-left:6px solid #f57c00;padding:23px 28px}
+:is(#cost-bundle,#first-bundle)[hidden]{display:none}
+:is(#cost-bundle,#first-bundle) .covers{display:flex;align-items:center;justify-content:center;padding:6px}
+:is(#cost-bundle,#first-bundle) img{width:96px;height:130px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(3px 6px 6px #0009)}
+:is(#cost-bundle,#first-bundle) img+img{margin-left:-20px;transform:rotate(6deg)}
+:is(#cost-bundle,#first-bundle) small{font:700 14px B,Arial,sans-serif;letter-spacing:1px;color:#ff942b}
+:is(#cost-bundle,#first-bundle) h2{font:700 36px/1.06 H,Impact,sans-serif;color:white;margin:5px 0 8px}
+:is(#cost-bundle,#first-bundle) p{color:#fff;margin:5px 0;font-size:17px;line-height:1.35}
+:is(#cost-bundle,#first-bundle) .look{display:inline-block;color:white;font-weight:bold;font-size:16px;margin:6px 16px 0 0}
+:is(#cost-bundle,#first-bundle) .deal{padding-left:24px;border-left:1px solid #555}
+:is(#cost-bundle,#first-bundle) strong{font:700 36px/1.2 H,Impact,sans-serif}
+:is(#cost-bundle,#first-bundle) .go{display:block;background:#f57c00;color:#141413;font-weight:bold;text-decoration:none;padding:12px 16px;text-align:center;border-radius:5px;margin-top:12px}
+:is(#cost-bundle,#first-bundle) .go:hover{text-decoration:underline}
+:is(#cost-bundle,#first-bundle) a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+:is(#cost-bundle,#first-bundle).single{margin-top:18px}
+@media(max-width:1000px){:is(#cost-bundle,#first-bundle){grid-template-columns:124px 1fr auto;padding:18px;gap:16px}:is(#cost-bundle,#first-bundle) img{width:65px;height:100px}:is(#cost-bundle,#first-bundle) .deal{padding-left:14px}:is(#cost-bundle,#first-bundle) h2{font-size:30px}}
+@media(max-width:760px){:is(#cost-bundle,#first-bundle){grid-template-columns:1fr;padding:18px;gap:12px;border-left:none;border-top:5px solid #f57c00}:is(#cost-bundle,#first-bundle) .deal{border:0;border-top:1px solid #555;padding:12px 0 0}:is(#cost-bundle,#first-bundle) img{height:110px;width:83px}:is(#cost-bundle,#first-bundle) .look{padding:5px 0}:is(#cost-bundle,#first-bundle) .deal p{display:inline-block;margin-left:10px}:is(#cost-bundle,#first-bundle) strong{font-size:30px}}
