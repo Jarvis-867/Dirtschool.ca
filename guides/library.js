@@ -30,7 +30,7 @@ const pages=book.samples;let ix=0;
 function turn(dir){
  ix=(ix+dir+pages.length)%pages.length;
  const label=book.free?'Toolkit preview':'Page '+pages[ix]+' of '+book.n;
- const pic=book.free?'tool.png':pages[ix]+'.jpg';
+ const pic=book.free?'tool.png':pages[ix]+'.jpg'+(book.edition?'?v='+book.edition:'');
  document.querySelectorAll('.view').forEach(el=>{el.src=pic;el.alt=book.title+' · '+label;el.classList.remove('zoom')});
  document.querySelectorAll('.num').forEach(el=>el.textContent=label);
  if(modal.open)modal.querySelector('.scroll').scrollTo(0,0)
