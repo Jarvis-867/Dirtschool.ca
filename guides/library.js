@@ -27,8 +27,17 @@ $('clear').onclick=()=>{filter='All';$('region').value='';$('search').value='';d
 window.onpageshow=()=>{draw();update()};draw();update();
 }else{
 const pages=book.samples;let ix=0;
+const jumps=$('jumps');
+if(jumps)pages.forEach((page,i)=>{
+ const b=document.createElement('button');
+ b.textContent=i===0?'Cover':'Page '+page;
+ b.style.cssText='font:700 16px system-ui;padding:10px;min-height:44px;border:2px solid #141413;border-radius:4px;cursor:pointer;color:#141413';
+ b.onclick=()=>{turn(i-ix);if(typeof gtag==='function')gtag('event','guide_preview',{guide_id:book.slug,sample_page:page})};
+ jumps.append(b)
+});
 function turn(dir){
  ix=(ix+dir+pages.length)%pages.length;
+ if(jumps)Array.from(jumps.children).forEach((b,i)=>{b.style.background=i===ix?'#f57c00':'white';b.setAttribute('aria-pressed',String(i===ix))});
  const label=book.free?'Toolkit preview':'Page '+pages[ix]+' of '+book.n;
  const pic=book.free?'tool.png':pages[ix]+'.jpg'+(book.edition?'?v='+book.edition:'');
  document.querySelectorAll('.view').forEach(el=>{el.src=pic;el.alt=book.title+' · '+label;el.classList.remove('zoom')});

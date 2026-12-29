@@ -1,6 +1,6 @@
 (()=>{
  const boxes=[...document.querySelectorAll('.five [data-answer]')],score=document.querySelector('.five .score')
- const event=name=>{if(typeof window.gtag==='function')window.gtag('event',name,{lesson_id:'us_operator_math'})}
+ const event=name=>{if(typeof window.gtag==='function')window.gtag('event',name,{lesson_id:location.pathname.includes('operator-shift')?'us_gravel_shift':'us_operator_math'})}
  let started=false,complete=false
  boxes.forEach(box=>{
   const buttons=[...box.querySelectorAll('button')]
