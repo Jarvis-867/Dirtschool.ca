@@ -17,7 +17,63 @@
 <header class="ds-top"><div class="in"><a href="/" class="ds-logo"><img src="/img/excavator-small.webp" alt="" width="180" height="133"><span>Dirt<b>School</b></span></a><nav aria-label="Main"><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a class="go" href="/guides/">Study guides</a></nav><details class="ds-menu"><summary>Menu</summary><div><a href="/guides/">Study guides</a><a href="/practice-tests/">Practice tests</a><a href="/blog/free-cheat-sheets">Cheat sheets</a><a href="/blog/">Articles</a><a href="https://dirtcalculator.ca">Calculators</a><a href="/blog/free-templates">Free templates</a><a href="/glossary/">Glossary</a></div></details></div></header>
 <main class="page"><div class="container">
 <div class="label">Math Practice</div>
-<h1>Construction Math for Heavy Equipment Operators</h1>
+<h1>Construction Math for Heavy Equipment Operators</h1><section id="math-five" aria-label="Operator math practice">
+<style>
+#math-five{background:#171717;color:white;max-width:780px;margin:28px auto;padding:clamp(16px,4vw,36px);border-top:6px solid #ff8200;font:17px/1.45 Arial,sans-serif;text-align:left;scroll-margin-top:100px}
+#math-five *{box-sizing:border-box;color:inherit;line-height:1.4}
+#math-five h2{margin:8px 0 14px;font:bold clamp(24px,4vw,34px)/1.15 Arial,sans-serif;color:white;padding:0;border:none}
+#math-five small,#math-five a{color:#ff9835;font-weight:bold}
+#math-five a{text-decoration:underline}
+#math-five button,#math-five select{background:white;color:#141414;border:2px solid white;display:block;padding:12px;width:100%;white-space:normal;margin:9px 0;font:600 17px Arial;text-align:left;cursor:pointer;height:auto}
+#math-five button:enabled:hover,#math-five .primary{background:#ff8200;border-color:#ff8200;color:black}
+#math-five button:disabled{opacity:1;cursor:default;background:#292929;color:white;border-color:#555}
+#math-five button.right{border-color:#ff8200;color:#ff9835}
+#math-five :focus-visible{outline:3px dashed #ff9820;outline-offset:3px}
+#math-five .rail{background:#555;height:5px;margin:16px 0}
+#math-five .rail div{height:100%;background:#ff8200}
+#math-five .explain{padding:14px;background:white;color:#171717;margin:16px 0}
+</style>
+<small>DIRT SCHOOL &nbsp; / &nbsp; FIVE QUESTIONS</small>
+<div data-stage><h2>Can you do the math from the seat?</h2>Practise grade, quantities and truck counts. Turn on JavaScript for the quiz or use the examples below.</div>
+<script>
+(()=>{
+const root=document.getElementById('math-five'),stage=root.querySelector('[data-stage]');
+const data=[
+['Decimal feet','The plan calls for 0.5 ft of fill. How many inches is that?',['5 in','6 in','0.5 in'],1,'Multiply the decimal feet by 12. Half a foot is 6 inches.','/cut-or-fill','Practise cut and fill'],
+['Grade','A pad drops 2% over 30 m of horizontal run. How far down is the other end?',['0.06 m','1.50 m','0.60 m'],2,'2% means 2 per 100. Multiply 30 m by 0.02 to get 0.60 m of drop.','https://dirtcalculator.ca/grade-calculator/','Try the grade calculator'],
+['Volume','A rectangular pad is 12 m by 8 m. How much finished fill makes a uniform 0.25 m layer?',['24 m³','96 m³','240 m³'],0,'12 × 8 × 0.25 = 24 m³ in place. Ordering loose fill takes a separate conversion.','/encyclopedia/math/volume','Review volume'],
+['Swell','You dig 40 bank cubic yards. Assume 25% swell. How many loose yards go in the trucks?',['32 yd³','50 yd³','65 yd³'],1,'The extra volume is 40 × 0.25 = 10 yd³. Add it to 40 for 50 loose yards.','https://dirtcalculator.ca/swell-shrinkage-calculator/','Try swell and shrinkage'],
+['Truckloads','You have 50 loose yards to haul. Each trip can take up to 12 loose yards within the payload limit. How many trips?',['4 trips','4.17 trips','5 trips'],2,'Four trips move 48 yards. You still owe the job two yards, so plan a fifth trip.','https://dirtcalculator.ca/truck-load-calculator/','Plan the haul']];
+const offers=[['Local 115','iuoe-study-guide'],['Local 955','iuoe-955'],['US operator career','us-guide'],['NCCER HEO','nccer-heo-guide'],['Red Seal HEO','redseal-heo-guide'],['Site plans and grading','site-plan-grading-plan']];
+let i,miss;
+function event(name,params={}){if(typeof window.gtag==='function')window.gtag('event','operator_math_'+name,params)}
+function render(html,focus=true){stage.innerHTML=html;if(focus){let h=stage.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});if(h.getBoundingClientRect().top<60||h.getBoundingClientRect().bottom>innerHeight-100)root.scrollIntoView({block:'start'})}}
+function start(){i=0;miss=[];event('start');ask()}
+function ask(){
+ const [name,q,opts,c,why]=data[i];
+ render('<div class="rail"><div style="width:'+i*20+'%"></div></div><small>'+(i+1)+' / 5 &nbsp; '+name+'</small><h2>'+q+'</h2>'+opts.map(o=>'<button type="button">'+o+'</button>').join('')+'<div aria-live="polite"></div>');
+ const buttons=stage.querySelectorAll('button');
+ buttons.forEach((b,j)=>b.onclick=()=>{
+ if(b.disabled)return;
+ buttons.forEach(x=>x.disabled=true);
+ if(j!==c){miss.push(i);b.textContent+=' — your pick'}
+ buttons[c].className='right';buttons[c].textContent+=' — correct';
+ event('answer',{question:i+1,correct:Number(j===c)});
+ const f=stage.lastElementChild;f.innerHTML='<div class="explain">'+(j===c?'Right. ':'Check the math. ')+why+'</div><button type="button" class="primary">'+(i===4?'See my results':'Next question')+' →</button>';
+ f.lastElementChild.onclick=()=>{if(++i===5)finish();else ask()};f.lastElementChild.focus();
+ });
+}
+function finish(){
+ event('complete',{score:5-miss.length});
+ const review=miss.length?miss:[1];
+ render('<h2>'+(5-miss.length)+' / 5 correct</h2>'+(miss.length?'Work on these next':'Clean sweep. Try another grade problem.')+review.map(k=>'<div><a href="'+data[k][5]+'">'+data[k][6]+'</a></div>').join('')+'<hr><label for="math-goal">What are you working toward?</label><select id="math-goal"><option value="">Choose a goal (optional)</option>'+offers.map(([n],k)=>'<option value="'+k+'">'+n+'</option>').join('')+'</select><div aria-live="polite"></div><button type="button" class="primary">Try again</button>');
+ const s=stage.querySelector('select');s.onchange=()=>{const o=offers[s.value];s.nextElementSibling.innerHTML=o?'<a href="/guides/'+o[1]+'/#samples">Preview the '+o[0]+' guide →</a>':'';if(o)s.nextElementSibling.firstChild.onclick=()=>event('sample',{guide_id:o[1]})};stage.querySelector('button').onclick=start
+}
+render('<h2>Can you do the math from the seat?</h2>Five jobsite problems, from decimal feet to truckloads. Get the working after each answer. No sign-up. These are practice questions.<button type="button" class="primary">Start the five questions →</button>',false);
+stage.querySelector('button').onclick=start
+})();
+</script></section>
+
 <p>Dirt School · April 2026</p>
 <p>Here's the thing — you already know this math. You've been doing it in your head every day on the job. Calculating how many truck loads to move a cut. Estimating percent grade by feel. Knowing roughly how much a bucket load weighs.</p>
 <p>The problem is writing it down on a timed test in a format you haven't seen in years. This page bridges that gap.</p>
