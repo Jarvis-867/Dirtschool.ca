@@ -10,14 +10,17 @@ function draw(){
   const p=books[el.dataset.i],text=[p.title,p.region,p.type,p.desc,p.fit,p.contents,p.alias].join(' ').toLowerCase();
   el.hidden=!((filter==='All'||filter===p.type||filter==='Free'&&p.free)&&regionMatch(p.region,$('region').value)&&words.every(w=>text.includes(w)));if(!el.hidden)n++
  }); const offers=[
+ [$('local-bundle'),['Exam prep','Careers'],'iuoe 115 local115 local 115 bc british columbia yukon canada first-year first year apprentice apprenticeship exam prep aptitude test study guide 2027 bundle','BC & Yukon'],
  [$('cost-bundle'),['Business'],'owner operator owner-operator startup start-up business bundle contractor small contractors construction estimating system quote machine costs price 2027 guides'],
  [$('first-bundle'),['Careers','Field skills'],'first-year first year apprentice apprenticeship field skills careers heavy equipment operator heo log book logbook pay stub payroll meter hours shifts 2027 guides bundle']
  ].filter(([offer])=>offer);
- for(const [offer,tabs,searchable] of offers){
-  offer.hidden=!(filter==='All'||tabs.includes(filter))||!regionMatch('General',$('region').value)||!words.every(w=>searchable.includes(w));
+ for(const [offer,tabs,searchable,region] of offers){
+  offer.hidden=!(filter==='All'||tabs.includes(filter))||!regionMatch(region||'General',$('region').value)||!words.every(w=>searchable.includes(w));
   offer.style.order=filter!=='All'||words.length?'-1':'';
   if(!offer.hidden)n++;
  }
+ const localOption=$('choose').querySelector('option[value="#local-bundle"]');
+ if(localOption)localOption.hidden=!regionMatch('BC & Yukon',$('region').value);
  $('count').textContent=n+' of '+(items.length+offers.length)+' resources';$('empty').hidden=n>0;
  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.textContent)))
 }
@@ -30,7 +33,7 @@ document.querySelectorAll('.check input').forEach(c=>c.onchange=()=>{if(c.checke
 $('reset').onclick=()=>{selected.clear();update()};
 function compare(ids){openModal(closeBar('Compare guides')+'<div class="compare">'+ids.map(i=>{let p=books[i];return '<div class="panel"><div class="cap">'+p.region+'</div><h3>'+p.title+'</h3><strong>'+p.price+' · '+p.format+'</strong><b>Best for</b><p>'+p.fit+'</p><b>Inside</b><ul>'+p.contents.map(x=>'<li>'+x+'</li>').join('')+'</ul><a href="'+p.url+'" class="btn">View details →</a><a href="'+p.lesson+'" target="_blank" rel="noopener">'+p.cta+' ↗</a></div>'}).join('')+'</div>')}
 $('compare').onclick=()=>compare([...selected]);
-$('choose').onchange=()=>{const v=$('choose').value;if(!v)return;if(v==='#cost-bundle'||v==='#first-bundle'){$('clear').click();$('choose').value='';$(v.slice(1)).scrollIntoView({block:'center'});$(v.slice(1)).querySelector('.go').focus({preventScroll:true});return}const ids=v.split(',').map(Number);$('choose').value='';if(ids.length>1)compare(ids);else location.href=books[ids[0]].url}
+$('choose').onchange=()=>{const v=$('choose').value;if(!v)return;if(v==='#local-bundle'||v==='#cost-bundle'||v==='#first-bundle'){$('clear').click();$('choose').value='';$(v.slice(1)).scrollIntoView({block:'center'});$(v.slice(1)).querySelector('.go').focus({preventScroll:true});return}const ids=v.split(',').map(Number);$('choose').value='';if(ids.length>1)compare(ids);else location.href=books[ids[0]].url}
 $('search').oninput=$('region').onchange=draw;document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{filter=b.textContent;draw()});
 $('clear').onclick=()=>{filter='All';$('region').value='';$('search').value='';draw()};
 window.onpageshow=()=>{draw();update()};draw();update();
@@ -61,7 +64,7 @@ document.addEventListener('keydown',e=>{if(modal.open&&['ArrowLeft','ArrowRight'
 document.addEventListener('click', e => {
  const a=e.target.closest('a,button');
  if(!a)return;
- if(a.matches('#cost-bundle .go,#first-bundle .go')&&typeof gtag==='function')gtag('event','gumroad_click',{guide_id:a.closest('#first-bundle')?'first-year-bundle':'owner-operator-bundle',placement:$('catalog')?'library_bundle':'guide_bundle',link_url:a.href,page_path:location.pathname});
+ if(a.matches('#local-bundle .go,#cost-bundle .go,#first-bundle .go')&&typeof gtag==='function')gtag('event','gumroad_click',{guide_id:a.closest('#local-bundle')?'local-115-apprentice-bundle':a.closest('#first-bundle')?'first-year-bundle':'owner-operator-bundle',placement:$('catalog')?'library_bundle':'guide_bundle',link_url:a.href,page_path:location.pathname});
  if(a.matches('.buy a'))gtag('event','gumroad_click',{guide_id:book.slug,placement:'guide_library',link_url:a.href,page_path:location.pathname});
  if(a.matches('#large,[data-step]'))gtag('event','guide_preview',{guide_id:book.slug});
  if(a.id==='compare')gtag('event','guide_compare');
